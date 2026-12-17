@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/cancel-request.schema.json",
+  "title": "Cancel Request",
+  "description": "Request to cancel an in-flight long-running service operation.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "cancel_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["simulation", "rehearsal", "shadow", "live"]
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "cancel_id",
+    "operation_id",
+    "service_id",
+    "correlation_id",
+    "reason",
+    "mode"
+  ],
+  "additionalProperties": false
+}

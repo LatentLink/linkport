@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "endpoint_id": "endpoint-001",
+  "service_class": "action_effector",
+  "domain_profile": "generic",
+  "service_version": "1.0.0",
+  "access_profile": "closed_shallow",
+  "conformance_profile": "core",
+  "interfaces": [
+    "query",
+    "observe",
+    "subscribe",
+    "stream",
+    "event",
+    "command",
+    "long_running",
+    "cancel"
+  ],
+  "supported_modes": [
+    "simulation",
+    "rehearsal",
+    "shadow",
+    "live"
+  ],
+  "schema_refs": {
+    "input": "schema://service/move-input",
+    "output": "schema://service/move-output",
+    "observation": "schema://service/move-observation"
+  },
+  "semantics": {
+    "preconditions_ref": "schema://precondition/waypoint-valid",
+    "postconditions_ref": "schema://postcondition/waypoint-reached",
+    "completion_evidence_ref": "schema://evidence/completion"
+  },
+  "constraints_ref": [
+    "schema://constraint/geofence-and-envelope"
+  ],
+  "authority": {
+    "authorization_required": true,
+    "authorization_scope": "mission-waypoint",
+    "policy_ref": "policy://generic/1",
+    "human_override": true,
+    "lease_allowed": true
+  },
+  "effect": {
+    "effect_class": "motion",
+    "risk_class": "safety_critical",
+    "reversible": true,
+    "idempotency": "idempotent_key",
+    "side_effects": [
+      "motion"
+    ]
+  },
+  "timing": {
+    "deadline": "30s",
+    "latency_budget": "5s",
+    "freshness": "5s",
+    "timebase": "monotonic",
+    "validity_window": "60s"
+  },
+  "resources": {
+    "budget_ref": "schema://budget/battery-thermal",
+    "cost": {
+      "energy": 1
+    }
+  },
+  "link": {
+    "required_connectivity": "intermittent",
+    "offline_capable": true,
+    "store_forward": true,
+    "delay_tolerance": "60s"
+  },
+  "failure": {
+    "failure_modes": [
+      "timeout",
+      "unavailable"
+    ],
+    "degraded_mode": "hold",
+    "fallback": "hold_and_report",
+    "abort": true
+  },
+  "telemetry": {
+    "events": [
+      "command",
+      "authorization",
+      "state_transition",
+      "fallback"
+    ],
+    "visibility": [
+      "agent",
+      "evaluator"
+    ],
+    "provenance": true,
+    "replay": true
+  },
+  "trust": {
+    "identity_required": true,
+    "attestation_ref": "attestation://endpoint-001",
+    "revocation_handling": "quarantine"
+  },
+  "limitations": [
+    "No payload release without separate authority"
+  ],
+  "deprecated": false,
+  "compatibility": {
+    "min_contract_version": "0.1.0",
+    "max_contract_version": "0.9.0"
+  }
+}

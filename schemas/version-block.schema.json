@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/version-block.schema.json",
+  "title": "Version Block",
+  "description": "Version metadata carried by Linkport contract objects.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of the object schema."
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of the Local Adaptor Contract."
+    },
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of the capability/access manifest, where applicable."
+    }
+  },
+  "required": ["schema_version", "contract_version"],
+  "additionalProperties": false
+}

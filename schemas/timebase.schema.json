@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/timebase.schema.json",
+  "title": "Timebase",
+  "description": "Explicit timebase, timestamp, freshness, and validity-window report for an endpoint.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "timebase_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "monotonic": {
+      "type": "boolean"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+    },
+    "validity_window": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "timebase_id",
+    "monotonic",
+    "timestamp"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/profile-declaration.schema.json",
+  "title": "Profile Declaration",
+  "description": "Declaration of an access profile and its required, optional, and unsupported features.",
+  "type": "object",
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["open_deep", "closed_shallow", "mock_simulated"]
+    },
+    "required_access": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Access required to operate the profile."
+    },
+    "optional_features": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Features that may be available."
+    },
+    "unsupported": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Explicitly unsupported features."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "required": [
+    "profile_id",
+    "kind",
+    "required_access",
+    "optional_features",
+    "unsupported",
+    "schema_version",
+    "contract_version"
+  ],
+  "additionalProperties": false
+}

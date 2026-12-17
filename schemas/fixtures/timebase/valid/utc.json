@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "timebase_id": "endpoint-utc",
+  "monotonic": true,
+  "timestamp": "2026-12-17T12:00:00Z",
+  "freshness": "5s",
+  "validity_window": "60s"
+}

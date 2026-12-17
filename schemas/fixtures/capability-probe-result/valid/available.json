@@ -1,0 +1,10 @@
+{
+  "capability": "context_memory",
+  "available": true,
+  "checked_at": "2026-12-17T12:00:00Z",
+  "environment": "mock-runner",
+  "evidence": "probe-ok",
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "manifest_version": "1.0.0"
+}

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Linkport contract surface and conformance path">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF8FF"/>
+      <stop offset="1" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4C1D95"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4C1D95" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1592" height="992" rx="36" fill="url(#bg)" stroke="#E9D5FF" stroke-width="4"/>
+
+  <text x="64" y="62" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#6D28D9">LINKPORT · CONTRACT SURFACE</text>
+  <text x="64" y="108" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#2A0A54">Northbound contract, southbound profiles, independent conformance</text>
+  <text x="64" y="142" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="17" fill="#6B5B85">One boundary; capability declarations are tested before integration.</text>
+
+  <!-- Northbound contract -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="180" width="720" height="460" rx="24" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="3" filter="url(#shadow)"/>
+    <text x="94" y="218" font-size="18" font-weight="700" fill="#6D28D9">NORTHBOUND · LOCAL ADAPTOR CONTRACT</text>
+    <text x="94" y="242" font-size="13" fill="#6B5B85">What coordination, control, evaluation, and other agents rely on.</text>
+
+    <!-- Row 1 -->
+    <rect x="94" y="262" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="108" y="288" font-size="12.8" font-weight="700" fill="#2A0A54">Registration &amp; lifecycle</text>
+    <text x="108" y="308" font-size="10.8" fill="#6B5B85">register / deregister</text>
+    <text x="108" y="326" font-size="10.8" fill="#6B5B85">start/stop · health · degraded</text>
+
+    <rect x="320" y="262" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="334" y="288" font-size="12.8" font-weight="700" fill="#2A0A54">Capability &amp; access</text>
+    <text x="334" y="308" font-size="10.8" fill="#6B5B85">manifest · probes · limitations</text>
+    <text x="334" y="326" font-size="10.8" fill="#6B5B85">identity · modalities · hooks</text>
+
+    <rect x="546" y="262" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="560" y="288" font-size="12.8" font-weight="700" fill="#2A0A54">Agent interaction</text>
+    <text x="560" y="308" font-size="10.8" fill="#6B5B85">input / output / streaming</text>
+    <text x="560" y="326" font-size="10.8" fill="#6B5B85">mediated inter-agent messages</text>
+
+    <!-- Row 2 -->
+    <rect x="94" y="354" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="108" y="380" font-size="12.8" font-weight="700" fill="#2A0A54">Memory / context / session</text>
+    <text x="108" y="400" font-size="10.8" fill="#6B5B85">per-agent isolation</text>
+    <text x="108" y="418" font-size="10.8" fill="#6B5B85">provenance · version · role state</text>
+
+    <rect x="320" y="354" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="334" y="380" font-size="12.8" font-weight="700" fill="#2A0A54">Tools &amp; simulation I/O</text>
+    <text x="334" y="400" font-size="10.8" fill="#6B5B85">abstract sensors / actuators</text>
+    <text x="334" y="418" font-size="10.8" fill="#6B5B85">environment-defined actions</text>
+
+    <rect x="546" y="354" width="208" height="84" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="560" y="380" font-size="12.8" font-weight="700" fill="#2A0A54">Coordination plug</text>
+    <text x="560" y="400" font-size="10.8" fill="#6B5B85">tasks · capabilities</text>
+    <text x="560" y="418" font-size="10.8" fill="#6B5B85">shared plan/context · evidence</text>
+
+    <!-- Row 3 -->
+    <rect x="94" y="446" width="208" height="84" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="108" y="472" font-size="12.8" font-weight="700" fill="#2A0A54">Local-control plug</text>
+    <text x="108" y="492" font-size="10.8" fill="#6B5B85">expectations · control targets</text>
+    <text x="108" y="510" font-size="10.8" fill="#6B5B85">interventions · fallback</text>
+
+    <rect x="320" y="446" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="334" y="472" font-size="12.8" font-weight="700" fill="#2A0A54">Failure &amp; containment</text>
+    <text x="334" y="492" font-size="10.8" fill="#6B5B85">failure/compromise/conflict</text>
+    <text x="334" y="510" font-size="10.8" fill="#6B5B85">telemetry · containment/fallback</text>
+
+    <rect x="546" y="446" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="560" y="472" font-size="12.8" font-weight="700" fill="#2A0A54">Service ports / descriptor</text>
+    <text x="560" y="492" font-size="10.8" fill="#6B5B85">service classes · interface modes</text>
+    <text x="560" y="510" font-size="10.8" fill="#6B5B85">version negotiation · deprecation</text>
+
+    <!-- Row 4 -->
+    <rect x="94" y="538" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="108" y="564" font-size="12.8" font-weight="700" fill="#2A0A54">Authority &amp; safety</text>
+    <text x="108" y="584" font-size="10.8" fill="#6B5B85">effect/risk · constraints gate</text>
+    <text x="108" y="602" font-size="10.8" fill="#6B5B85">authorization/lease · abort/override</text>
+
+    <rect x="320" y="538" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="334" y="564" font-size="12.8" font-weight="700" fill="#2A0A54">Resource / time / link</text>
+    <text x="334" y="584" font-size="10.8" fill="#6B5B85">budgets · deadlines · freshness</text>
+    <text x="334" y="602" font-size="10.8" fill="#6B5B85">link state · timebase · offline</text>
+
+    <rect x="546" y="538" width="208" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="560" y="564" font-size="12.8" font-weight="700" fill="#2A0A54">Trust / audit / mode</text>
+    <text x="560" y="584" font-size="10.8" fill="#6B5B85">identity/credentials · provenance</text>
+    <text x="560" y="602" font-size="10.8" fill="#6B5B85">modes · audit replay · visibility</text>
+  </g>
+
+  <!-- Southbound profiles -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="816" y="180" width="720" height="460" rx="24" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="3" filter="url(#shadow)"/>
+    <text x="846" y="218" font-size="18" font-weight="700" fill="#6D28D9">SOUTHBOUND · ACCESS PROFILES</text>
+    <text x="846" y="242" font-size="13" fill="#6B5B85">Capabilities are declared honestly and probed; unsupported operations fail explicitly.</text>
+
+    <!-- Open profile -->
+    <rect x="846" y="266" width="300" height="300" rx="18" fill="#FAF5FF" stroke="#C4B5FD" stroke-width="2.5"/>
+    <text x="870" y="302" font-size="15" font-weight="700" fill="#6D28D9">OPEN / DEEP PROFILE</text>
+    <text x="870" y="324" font-size="11.5" fill="#6B5B85">local open-weight runtime · patched engine</text>
+
+    <text x="870" y="350" font-size="10.8" fill="#2A0A54">Token generation / streaming</text>
+    <text x="1122" y="350" text-anchor="end" font-size="10.2" fill="#6D28D9">Available</text>
+    <text x="870" y="374" font-size="10.8" fill="#2A0A54">Tool calls / actions</text>
+    <text x="1122" y="374" text-anchor="end" font-size="10.2" fill="#6D28D9">Per interface</text>
+    <text x="870" y="398" font-size="10.8" fill="#2A0A54">Logits / token probabilities</text>
+    <text x="1122" y="398" text-anchor="end" font-size="10.2" fill="#6D28D9">May be available</text>
+    <text x="870" y="422" font-size="10.8" fill="#2A0A54">Hidden states / activations</text>
+    <text x="1122" y="422" text-anchor="end" font-size="10.2" fill="#6D28D9">May be available</text>
+    <text x="870" y="446" font-size="10.8" fill="#2A0A54">KV / steering hooks</text>
+    <text x="1122" y="446" text-anchor="end" font-size="10.2" fill="#6D28D9">May be available</text>
+    <text x="870" y="470" font-size="10.8" fill="#2A0A54">Memory / context</text>
+    <text x="1122" y="470" text-anchor="end" font-size="10.2" fill="#6D28D9">Adaptor/engine-mediated</text>
+    <text x="870" y="494" font-size="10.8" fill="#2A0A54">Role / session state</text>
+    <text x="1122" y="494" text-anchor="end" font-size="10.2" fill="#6D28D9">Adaptor/engine-exposed</text>
+    <text x="870" y="518" font-size="10.8" fill="#2A0A54">Uncertainty / entropy</text>
+    <text x="1122" y="518" text-anchor="end" font-size="10.2" fill="#6D28D9">Direct or multi-query</text>
+    <text x="870" y="542" font-size="10.8" fill="#2A0A54">Backend telemetry</text>
+    <text x="1122" y="542" text-anchor="end" font-size="10.2" fill="#6D28D9">Engine/wrapper metrics</text>
+
+    <!-- Closed profile -->
+    <rect x="1174" y="266" width="332" height="300" rx="18" fill="#FBF8FF" stroke="#D8B4FE" stroke-width="2.5"/>
+    <text x="1198" y="302" font-size="15" font-weight="700" fill="#6D28D9">CLOSED / SHALLOW PROFILE</text>
+    <text x="1198" y="324" font-size="11.5" fill="#6B5B85">vendor API · TA3-provided opaque agent</text>
+
+    <text x="1198" y="350" font-size="10.8" fill="#2A0A54">Token generation / streaming</text>
+    <text x="1484" y="350" text-anchor="end" font-size="10.2" fill="#6D28D9">Available (agentic API)</text>
+    <text x="1198" y="374" font-size="10.8" fill="#2A0A54">Tool calls / actions</text>
+    <text x="1484" y="374" text-anchor="end" font-size="10.2" fill="#6D28D9">Per exposed framework</text>
+    <text x="1198" y="398" font-size="10.8" fill="#2A0A54">Logits / token probabilities</text>
+    <text x="1484" y="398" text-anchor="end" font-size="10.2" fill="#6B5B85">Limited / unavailable</text>
+    <text x="1198" y="422" font-size="10.8" fill="#2A0A54">Hidden states / activations</text>
+    <text x="1484" y="422" text-anchor="end" font-size="10.2" fill="#6B5B85">Not available</text>
+    <text x="1198" y="446" font-size="10.8" fill="#2A0A54">KV / steering hooks</text>
+    <text x="1484" y="446" text-anchor="end" font-size="10.2" fill="#6B5B85">Not available</text>
+    <text x="1198" y="470" font-size="10.8" fill="#2A0A54">Memory / context</text>
+    <text x="1484" y="470" text-anchor="end" font-size="10.2" fill="#6B5B85">Framework-limited</text>
+    <text x="1198" y="494" font-size="10.8" fill="#2A0A54">Role / session state</text>
+    <text x="1484" y="494" text-anchor="end" font-size="10.2" fill="#6B5B85">Framework-visible only</text>
+    <text x="1198" y="518" font-size="10.8" fill="#2A0A54">Uncertainty / entropy</text>
+    <text x="1484" y="518" text-anchor="end" font-size="10.2" fill="#6B5B85">Proxy / multi-query</text>
+    <text x="1198" y="542" font-size="10.8" fill="#2A0A54">Backend telemetry</text>
+    <text x="1484" y="542" text-anchor="end" font-size="10.2" fill="#6B5B85">Framework/API events</text>
+
+    <text x="846" y="610" font-size="12" fill="#6B5B85">Profile tests are run by the conformance harness; the shallow profile never requires deep access.</text>
+  </g>
+
+  <!-- Conformance harness -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="690" width="1472" height="250" rx="24" fill="#FFFFFF" stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 8" filter="url(#shadow)"/>
+    <text x="94" y="728" font-size="18" font-weight="700" fill="#6D28D9">CONFORMANCE HARNESS · SEPARATE TEST ARTIFACT</text>
+    <text x="1506" y="728" text-anchor="end" font-size="12" fill="#6B5B85">contract compliance only · not mission validation or certification</text>
+
+    <!-- Chips -->
+    <rect x="94" y="754" width="256" height="110" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="114" y="788" font-size="13.5" font-weight="700" fill="#2A0A54">Mock / simulated</text>
+    <text x="114" y="812" font-size="11.5" fill="#6B5B85">reference / test doubles</text>
+    <text x="114" y="832" font-size="11.5" fill="#6B5B85">no live model required</text>
+
+    <rect x="383" y="754" width="256" height="110" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="403" y="788" font-size="13.5" font-weight="700" fill="#2A0A54">Open / deep</text>
+    <text x="403" y="812" font-size="11.5" fill="#6B5B85">probe + behavioral checks</text>
+    <text x="403" y="832" font-size="11.5" fill="#6B5B85">declared hooks verified</text>
+
+    <rect x="672" y="754" width="256" height="110" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="692" y="788" font-size="13.5" font-weight="700" fill="#2A0A54">Closed / shallow</text>
+    <text x="692" y="812" font-size="11.5" fill="#6B5B85">standard agentic API</text>
+    <text x="692" y="832" font-size="11.5" fill="#6B5B85">no internal access assumed</text>
+
+    <rect x="961" y="754" width="256" height="110" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="981" y="788" font-size="13.5" font-weight="700" fill="#2A0A54">Failure injection</text>
+    <text x="981" y="812" font-size="11.5" fill="#6B5B85">failure · conflict · broken link</text>
+    <text x="981" y="832" font-size="11.5" fill="#6B5B85">containment + fallback hooks</text>
+
+    <rect x="1250" y="754" width="256" height="110" rx="16" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1270" y="788" font-size="13.5" font-weight="700" fill="#2A0A54">Telemetry &amp; ground truth</text>
+    <text x="1270" y="812" font-size="11.5" fill="#6B5B85">events · provenance · versions</text>
+    <text x="1270" y="832" font-size="11.5" fill="#6B5B85">ground-truth separation</text>
+
+    <!-- Arrows between chips -->
+    <line x1="356" y1="809" x2="375" y2="809" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+    <line x1="645" y1="809" x2="664" y2="809" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+    <line x1="934" y1="809" x2="953" y2="809" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+    <line x1="1223" y1="809" x2="1242" y2="809" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+
+    <rect x="94" y="882" width="1412" height="38" rx="12" fill="url(#deep)"/>
+    <text x="800" y="907" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">PASS / FAIL per requirement · core/domain/production profiles · mismatch evidence · classification + reproducibility metadata</text>
+  </g>
+
+  <text x="64" y="972" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="12.5" fill="#6B5B85">Verification: does the implementation meet the contract? Linkport runs local validation scenarios separately; TA3/evaluation owns program validation. No certification claim.</text>
+</svg>

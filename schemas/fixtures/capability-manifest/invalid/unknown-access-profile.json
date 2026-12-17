@@ -1,0 +1,61 @@
+{
+  "adaptor_id": "adaptor-001",
+  "agent_id": "agent-001",
+  "agent_class": "closed-llm",
+  "version": "1.2.3",
+  "modalities": [
+    "text"
+  ],
+  "access_profile": "unrestricted",
+  "capabilities": [
+    {
+      "name": "agent_interaction",
+      "hook_kind": "interaction",
+      "available": true
+    },
+    {
+      "name": "context_memory",
+      "hook_kind": "memory_context",
+      "available": true
+    }
+  ],
+  "tools": [
+    {
+      "name": "web_search",
+      "kind": "tool",
+      "description": "Environment-defined search tool"
+    }
+  ],
+  "simulation_io": {
+    "sensors": [
+      "camera"
+    ],
+    "actuators": [
+      "gripper"
+    ],
+    "tools": [
+      "move"
+    ]
+  },
+  "memory_context_ops": [
+    "read",
+    "write",
+    "version"
+  ],
+  "control_hooks": [
+    "intervention",
+    "fallback"
+  ],
+  "supported_modes": [
+    "simulation",
+    "rehearsal",
+    "shadow",
+    "live"
+  ],
+  "limitations": [
+    "No deep model internals"
+  ],
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "manifest_version": "1.0.0"
+}

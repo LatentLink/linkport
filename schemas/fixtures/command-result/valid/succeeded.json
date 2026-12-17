@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "command_id": "cmd-001",
+  "operation_id": "op-001",
+  "correlation_id": "corr-001",
+  "status": "succeeded",
+  "completion_evidence": {
+    "waypoint": "reached"
+  },
+  "provenance": {
+    "source": "mock-service",
+    "version": "1.0.0"
+  },
+  "timestamp": "2026-12-17T12:00:05Z"
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/capability-manifest.schema.json",
+  "title": "Capability and Access Manifest",
+  "description": "Machine-readable declaration of an adaptor's agent identity, capabilities, access profile, and limitations.",
+  "type": "object",
+  "properties": {
+    "adaptor_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier for the adaptor instance."
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier of the wrapped agent."
+    },
+    "agent_class": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Agent/model family or description."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Agent/model or wrapper version."
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Supported input/output modalities."
+    },
+    "access_profile": {
+      "type": "string",
+      "enum": ["open_deep", "closed_shallow", "mock_simulated"],
+      "description": "Declared access profile."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      },
+      "description": "Declared capabilities with availability claims."
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tool"
+      },
+      "description": "Tool/action capabilities exposed."
+    },
+    "simulation_io": {
+      "$ref": "#/$defs/simulation_io",
+      "description": "Abstract sensor/actuator/simulation I/O support."
+    },
+    "memory_context_ops": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["read", "write", "update", "invalidate", "version", "snapshot", "rollback"]
+      },
+      "uniqueItems": true,
+      "description": "Supported memory/context operations."
+    },
+    "control_hooks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Control/intervention hooks exposed."
+    },
+    "supported_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["simulation", "rehearsal", "shadow", "live"]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Modes the adaptor supports."
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Declared unsupported operations and known limits."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "required": [
+    "adaptor_id",
+    "agent_id",
+    "agent_class",
+    "version",
+    "modalities",
+    "access_profile",
+    "capabilities",
+    "tools",
+    "simulation_io",
+    "memory_context_ops",
+    "control_hooks",
+    "supported_modes",
+    "limitations",
+    "schema_version",
+    "contract_version",
+    "manifest_version"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hook_kind": {
+          "type": "string",
+          "enum": [
+            "interaction",
+            "memory_context",
+            "tool",
+            "simulation_io",
+            "control",
+            "telemetry",
+            "coordination",
+            "other"
+          ]
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Declared availability claim for the capability."
+        }
+      },
+      "required": ["name", "hook_kind", "available"],
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["tool", "sensor", "actuator", "other"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["name"],
+      "additionalProperties": false
+    },
+    "simulation_io": {
+      "type": "object",
+      "properties": {
+        "sensors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "actuators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["sensors", "actuators", "tools"],
+      "additionalProperties": false
+    }
+  }
+}

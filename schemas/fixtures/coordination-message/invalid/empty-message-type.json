@@ -1,0 +1,17 @@
+{
+  "message_id": "msg-001",
+  "message_type": "",
+  "from_adaptor": "adaptor-001",
+  "to_scope": "peer:adaptor-002",
+  "task_id": "task-042",
+  "payload": {
+    "description": "survey sector"
+  },
+  "provenance": {
+    "source": "coordination-plug",
+    "confidence": 0.8
+  },
+  "visibility": "agent",
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0"
+}

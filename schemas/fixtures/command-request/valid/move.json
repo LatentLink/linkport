@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "command_id": "cmd-001",
+  "service_id": "platform.action.move",
+  "mode": "simulation",
+  "correlation_id": "corr-001",
+  "deadline": "2026-12-17T12:05:00Z",
+  "idempotency_key": "idem-001",
+  "preconditions_ref": "schema://precondition/waypoint-valid",
+  "postconditions_ref": "schema://postcondition/waypoint-reached",
+  "constraints_ref": "schema://constraint/geofence-and-envelope",
+  "authorization_ref": "auth://decision/001",
+  "arguments": {
+    "direction": "north"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "evidence_id": "trust://evidence/001",
+  "identity_ref": "identity://platform/17",
+  "attestation_ref": "attestation://platform/17",
+  "credential_status": "valid",
+  "quarantined": false,
+  "provenance": {
+    "source": "trust-provider",
+    "version": "1.0.0",
+    "confidence": 0.95
+  }
+}

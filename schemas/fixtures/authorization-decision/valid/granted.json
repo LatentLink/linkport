@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "authorization_id": "auth-001",
+  "subject": "agent-001",
+  "service_id": "platform.action.move",
+  "action_class": "motion",
+  "scope": "mission-waypoint",
+  "constraints_ref": [
+    "schema://constraint/geofence"
+  ],
+  "mode": "simulation",
+  "decision": "granted",
+  "source": "live_authority",
+  "policy_ref": "policy://generic/1",
+  "validity": {
+    "valid_from": "2026-12-17T12:00:00Z",
+    "valid_until": "2026-12-17T13:00:00Z"
+  },
+  "reason": "authorized by policy",
+  "correlation_id": "corr-001"
+}

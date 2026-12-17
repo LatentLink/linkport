@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/authorization-decision.schema.json",
+  "title": "Authorization Decision",
+  "description": "Decision returned by an external policy/authority service or pre-authorized lease for an authorization request.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "authorization_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraints_ref": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["simulation", "rehearsal", "shadow", "live"]
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["granted", "denied", "expired", "unknown"]
+    },
+    "source": {
+      "type": "string",
+      "enum": ["live_authority", "pre_authorized_lease"]
+    },
+    "policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "validity": {
+      "$ref": "#/$defs/validity"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "authorization_id",
+    "subject",
+    "service_id",
+    "action_class",
+    "scope",
+    "constraints_ref",
+    "mode",
+    "decision",
+    "source",
+    "validity",
+    "correlation_id"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "validity": {
+      "type": "object",
+      "properties": {
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["valid_until"],
+      "additionalProperties": false
+    }
+  }
+}

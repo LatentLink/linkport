@@ -1,0 +1,19 @@
+{
+  "session_id": "sess-001",
+  "endpoint_id": "endpoint-001",
+  "agent_id": "agent-001",
+  "mode": "offline",
+  "role_state_ref": "role://agent-001/v1",
+  "context_ref": "ctx://agent-001/v1",
+  "memory_ref": "mem://agent-001/v1",
+  "started_at": "2026-12-17T12:00:00Z",
+  "updated_at": "2026-12-17T12:05:00Z",
+  "visibility": "agent",
+  "provenance": {
+    "source": "mock-adaptor",
+    "version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "manifest_version": "1.0.0"
+}

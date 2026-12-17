@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/mode-transition.schema.json",
+  "title": "Mode Transition",
+  "description": "Explicit transition between simulation, rehearsal, shadow, and live modes, with authorization and audit references where required.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "from_mode": {
+      "type": "string",
+      "enum": ["simulation", "rehearsal", "shadow", "live"]
+    },
+    "to_mode": {
+      "type": "string",
+      "enum": ["simulation", "rehearsal", "shadow", "live"]
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "audit_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "from_mode",
+    "to_mode",
+    "reason",
+    "timestamp"
+  ],
+  "additionalProperties": false
+}

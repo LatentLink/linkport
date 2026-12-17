@@ -1,0 +1,18 @@
+{
+  "action_id": "act-001",
+  "arguments": {
+    "direction": "north"
+  },
+  "observation": {
+    "position": [
+      1,
+      2
+    ]
+  },
+  "provenance": {
+    "source": "sim-env"
+  },
+  "visibility": "agent",
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0"
+}

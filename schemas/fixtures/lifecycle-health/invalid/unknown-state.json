@@ -1,0 +1,11 @@
+{
+  "state": "booting",
+  "since": "2026-12-17T12:00:00Z",
+  "health": {
+    "status": "ok",
+    "reference": "health://agent-001"
+  },
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "manifest_version": "1.0.0"
+}

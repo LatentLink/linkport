@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "link_state": "intermittent",
+  "contact_window_ref": "link://contact/window-01",
+  "store_forward": true,
+  "offline_capable": true,
+  "updated_at": "2026-12-17T12:00:00Z"
+}

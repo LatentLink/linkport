@@ -1,0 +1,22 @@
+{
+  "event_id": "evt-001",
+  "timestamp": "2026-12-17T12:00:00Z",
+  "event_type": "interaction",
+  "agent_id": "agent-001",
+  "adaptor_id": "adaptor-001",
+  "session_id": "sess-001",
+  "mode": "simulation",
+  "severity": "info",
+  "visibility": "evaluator",
+  "payload": {
+    "step": 1
+  },
+  "provenance": {
+    "source": "mock-adaptor",
+    "version": "1.0.0",
+    "confidence": 0.9,
+    "context_ref": "ctx-001"
+  },
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0"
+}

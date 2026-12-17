@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "from_mode": "simulation",
+  "to_mode": "offline",
+  "reason": "exercise workflow",
+  "timestamp": "2026-12-17T12:00:00Z",
+  "audit_ref": "audit://transition/001",
+  "correlation_id": "corr-001"
+}

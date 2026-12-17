@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/lifecycle-health.schema.json",
+  "title": "Lifecycle and Health",
+  "description": "Lifecycle state and health summary for one agent/adaptor instance.",
+  "type": "object",
+  "properties": {
+    "state": {
+      "type": "string",
+      "enum": ["registered", "starting", "running", "degraded", "stopping", "stopped", "failed"]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reason for the state, especially degraded or failed."
+    },
+    "since": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Time the state was entered."
+    },
+    "health": {
+      "$ref": "#/$defs/health"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "manifest_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    }
+  },
+  "required": ["state", "since", "health", "schema_version", "contract_version"],
+  "additionalProperties": false,
+  "$defs": {
+    "health": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ok", "degraded", "unhealthy", "unknown"]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Reference to a health check result."
+        }
+      },
+      "required": ["status"],
+      "additionalProperties": false
+    }
+  }
+}

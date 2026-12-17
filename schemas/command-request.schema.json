@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/command-request.schema.json",
+  "title": "Command Request",
+  "description": "Effectful service command request with mode, correlation, deadline, idempotency, and constraint/authorization references.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "command_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["simulation", "rehearsal", "shadow", "live"]
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "deadline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preconditions_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "postconditions_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraints_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "authorization_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "arguments": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "command_id",
+    "service_id",
+    "mode",
+    "correlation_id",
+    "deadline",
+    "idempotency_key",
+    "arguments"
+  ],
+  "additionalProperties": false
+}

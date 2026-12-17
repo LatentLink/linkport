@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" role="img" aria-label="Linkport local adaptor architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF8FF"/>
+      <stop offset="1" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4C1D95"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5B21B6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4C1D95" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowDeep" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4C1D95"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1592" height="1092" rx="36" fill="url(#bg)" stroke="#E9D5FF" stroke-width="4"/>
+
+  <text x="64" y="62" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#6D28D9">LINKPORT · LOCAL ADAPTOR CONTRACT</text>
+  <text x="64" y="108" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#2A0A54">One boundary between heterogeneous agents and the collective</text>
+  <text x="64" y="142" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="17" fill="#6B5B85">Logical architecture — runtime wrapper, local adaptor, and conformance harness are distinct responsibilities.</text>
+
+  <!-- Collective side -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="180" width="1472" height="104" rx="22" fill="url(#deep)" filter="url(#shadow)"/>
+    <text x="94" y="216" font-size="18" font-weight="700" fill="#FFFFFF">COLLECTIVE &amp; EVALUATION SIDE</text>
+    <text x="94" y="246" font-size="14" fill="#F3E8FF">P2P overlay (01) · other agents · coordination (02) · local control (05) · evaluation / simulation (07) · observability / audit (09) · mission (08)</text>
+    <text x="1506" y="216" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="#67E8F9">NORTHBOUND CALLERS</text>
+  </g>
+
+  <!-- Northbound arrow -->
+  <line x1="574" y1="284" x2="574" y2="342" stroke="#4C1D95" stroke-width="4" marker-end="url(#arrowDeep)"/>
+  <text x="598" y="320" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#6D28D9">Northbound · Local Adaptor Contract</text>
+
+  <!-- Local adaptor -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="350" width="1020" height="390" rx="26" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="3" filter="url(#shadow)"/>
+    <text x="94" y="390" font-size="23" font-weight="700" fill="#2A0A54">LOCAL ADAPTOR (per agent)</text>
+    <rect x="820" y="366" width="232" height="34" rx="17" fill="#EDE9FE"/>
+    <text x="936" y="388" text-anchor="middle" font-size="13" font-weight="700" fill="#6D28D9">layer 04 · CONTRACT BOUNDARY</text>
+    <text x="94" y="418" font-size="14" fill="#6B5B85">Exposes northbound interfaces; plugs in coordination and local control without owning their algorithms.</text>
+
+    <!-- Row 1 -->
+    <rect x="94" y="438" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="110" y="465" font-size="13.5" font-weight="700" fill="#2A0A54">Registration &amp; lifecycle</text>
+    <text x="110" y="485" font-size="11.2" fill="#6B5B85">register / deregister</text>
+    <text x="110" y="503" font-size="11.2" fill="#6B5B85">start/stop · health · degraded</text>
+
+    <rect x="340" y="438" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="356" y="465" font-size="13.5" font-weight="700" fill="#2A0A54">Capability manifest</text>
+    <text x="356" y="485" font-size="11.2" fill="#6B5B85">identity · version · modalities</text>
+    <text x="356" y="503" font-size="11.2" fill="#6B5B85">tools · hooks · access · limits</text>
+
+    <rect x="586" y="438" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="602" y="465" font-size="13.5" font-weight="700" fill="#2A0A54">Agent interaction</text>
+    <text x="602" y="485" font-size="11.2" fill="#6B5B85">input / output / streaming</text>
+    <text x="602" y="503" font-size="11.2" fill="#6B5B85">mediated inter-agent messages</text>
+
+    <rect x="832" y="438" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="848" y="465" font-size="13.5" font-weight="700" fill="#2A0A54">Memory / context</text>
+    <text x="848" y="485" font-size="11.2" fill="#6B5B85">per-agent isolation</text>
+    <text x="848" y="503" font-size="11.2" fill="#6B5B85">session / role · provenance</text>
+
+    <!-- Row 2 -->
+    <rect x="94" y="534" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="110" y="561" font-size="13.5" font-weight="700" fill="#2A0A54">Tools &amp; simulation I/O</text>
+    <text x="110" y="581" font-size="11.2" fill="#6B5B85">abstract sensors / actuators</text>
+    <text x="110" y="599" font-size="11.2" fill="#6B5B85">environment-defined actions</text>
+
+    <rect x="340" y="534" width="218" height="84" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="356" y="561" font-size="13.5" font-weight="700" fill="#2A0A54">Service ports / descriptor</text>
+    <text x="356" y="581" font-size="11.2" fill="#6B5B85">service classes · interface modes</text>
+    <text x="356" y="599" font-size="11.2" fill="#6B5B85">version negotiation · deprecation</text>
+
+    <rect x="586" y="534" width="218" height="84" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="602" y="561" font-size="13.5" font-weight="700" fill="#2A0A54">Coordination plug</text>
+    <text x="602" y="581" font-size="11.2" fill="#6B5B85">tasks · capabilities</text>
+    <text x="602" y="599" font-size="11.2" fill="#6B5B85">shared plan / context · evidence</text>
+    <text x="786" y="561" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">02</text>
+
+    <rect x="832" y="534" width="218" height="84" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="848" y="561" font-size="13.5" font-weight="700" fill="#2A0A54">Local-control plug</text>
+    <text x="848" y="581" font-size="11.2" fill="#6B5B85">expectations · control targets</text>
+    <text x="848" y="599" font-size="11.2" fill="#6B5B85">interventions / fallback</text>
+    <text x="1032" y="561" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">05</text>
+
+    <!-- Row 3 -->
+    <rect x="94" y="630" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="110" y="657" font-size="13.5" font-weight="700" fill="#2A0A54">Failure &amp; containment</text>
+    <text x="110" y="677" font-size="11.2" fill="#6B5B85">failure/compromise/conflict</text>
+    <text x="110" y="695" font-size="11.2" fill="#6B5B85">health · containment · telemetry</text>
+    <text x="294" y="657" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">06</text>
+
+    <rect x="340" y="630" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="356" y="657" font-size="13.5" font-weight="700" fill="#2A0A54">Authority &amp; safety</text>
+    <text x="356" y="677" font-size="11.2" fill="#6B5B85">effect/risk · reversibility</text>
+    <text x="356" y="695" font-size="11.2" fill="#6B5B85">constraints gate · lease/abort</text>
+
+    <rect x="586" y="630" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="602" y="657" font-size="13.5" font-weight="700" fill="#2A0A54">Resource / time / link</text>
+    <text x="602" y="677" font-size="11.2" fill="#6B5B85">budgets · deadlines · freshness</text>
+    <text x="602" y="695" font-size="11.2" fill="#6B5B85">link state · timebase · offline</text>
+
+    <rect x="832" y="630" width="218" height="84" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="848" y="657" font-size="13.5" font-weight="700" fill="#2A0A54">Trust, audit &amp; mode</text>
+    <text x="848" y="677" font-size="11.2" fill="#6B5B85">identity/credentials · provenance</text>
+    <text x="848" y="695" font-size="11.2" fill="#6B5B85">modes · audit replay · visibility</text>
+    <text x="1032" y="657" text-anchor="end" font-size="11" font-weight="700" fill="#6D28D9">09</text>
+  </g>
+
+  <!-- Conformance harness -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="1112" y="350" width="424" height="390" rx="26" fill="#FFFFFF" stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 8" filter="url(#shadow)"/>
+    <text x="1142" y="390" font-size="19" font-weight="700" fill="#6D28D9">CONFORMANCE HARNESS</text>
+    <text x="1142" y="416" font-size="13" fill="#6B5B85">Separate test artifact — not the runtime wrapper.</text>
+
+    <g>
+      <circle cx="1150" cy="451" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 451 L1149 454 L1155 447" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="456" font-size="13.5" fill="#2A0A54">Schema + manifest checks</text>
+
+      <circle cx="1150" cy="491" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 491 L1149 494 L1155 487" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="496" font-size="13.5" fill="#2A0A54">Capability-probe consistency</text>
+
+      <circle cx="1150" cy="531" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 531 L1149 534 L1155 527" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="536" font-size="13.5" fill="#2A0A54">Behavioural interface checks</text>
+
+      <circle cx="1150" cy="571" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 571 L1149 574 L1155 567" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="576" font-size="13.5" fill="#2A0A54">Failure / containment injection</text>
+
+      <circle cx="1150" cy="611" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 611 L1149 614 L1155 607" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="616" font-size="13.5" fill="#2A0A54">Telemetry + ground-truth separation</text>
+
+      <circle cx="1150" cy="651" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 651 L1149 654 L1155 647" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="656" font-size="13.5" fill="#2A0A54">Reproducibility + backend replacement</text>
+
+      <circle cx="1150" cy="691" r="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/>
+      <path d="M1146 691 L1149 694 L1155 687" fill="none" stroke="#6D28D9" stroke-width="2"/>
+      <text x="1170" y="696" font-size="13.5" fill="#2A0A54">Lifecycle + structured errors</text>
+    </g>
+    <text x="1142" y="724" font-size="12.5" fill="#6B5B85">Pass/fail per LP-REQ and profile · verification only.</text>
+  </g>
+  <line x1="1108" y1="545" x2="1098" y2="545" stroke="#22D3EE" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrowCyan)"/>
+  <text x="1098" y="532" text-anchor="middle" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="9.5" fill="#22D3EE">tests</text>
+
+  <!-- Southbound arrow -->
+  <line x1="800" y1="740" x2="800" y2="792" stroke="#4C1D95" stroke-width="4" marker-end="url(#arrowDeep)"/>
+  <text x="824" y="775" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#6D28D9">Southbound · backend / access profile</text>
+
+  <!-- Profiles -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="806" width="440" height="104" rx="20" fill="url(#light)" filter="url(#shadow)"/>
+    <text x="94" y="838" font-size="17" font-weight="700" fill="#FFFFFF">OPEN / DEEP PROFILE</text>
+    <text x="94" y="864" font-size="12.5" fill="#F5F3FF">logits / activations / KV / steering hooks may be available</text>
+    <text x="94" y="886" font-size="12" fill="#EDE9FE">local open-weight runtime · patched engine</text>
+
+    <rect x="520" y="806" width="440" height="104" rx="20" fill="url(#mid)" filter="url(#shadow)"/>
+    <text x="550" y="838" font-size="17" font-weight="700" fill="#FFFFFF">CLOSED / SHALLOW PROFILE</text>
+    <text x="550" y="864" font-size="12.5" fill="#F3E8FF">standard agentic API — no deep internal-state requirement</text>
+    <text x="550" y="886" font-size="12" fill="#EDE9FE">vendor API · TA3-provided opaque agent</text>
+
+    <rect x="976" y="806" width="560" height="104" rx="20" fill="#2A0A54" filter="url(#shadow)"/>
+    <text x="1006" y="838" font-size="17" font-weight="700" fill="#FFFFFF">MOCK / SIMULATED PROFILE</text>
+    <text x="1006" y="864" font-size="12.5" fill="#F3E8FF">reference mock backend + test doubles for conformance</text>
+    <text x="1006" y="886" font-size="12" fill="#EDE9FE">no live model required · fault injection · harness development</text>
+  </g>
+
+  <!-- Profile-to-execution connectors -->
+  <line x1="284" y1="910" x2="284" y2="928" stroke="#4C1D95" stroke-width="2.5" marker-end="url(#arrowDeep)"/>
+  <line x1="740" y1="910" x2="740" y2="928" stroke="#4C1D95" stroke-width="2.5" marker-end="url(#arrowDeep)"/>
+
+  <!-- Execution row -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="930" width="320" height="100" rx="18" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="2.5"/>
+    <text x="84" y="960" font-size="14" font-weight="700" fill="#2A0A54">Runtime wrapper / control plane</text>
+    <text x="84" y="982" font-size="11.5" fill="#6B5B85">lifecycle · sessions · scheduling</text>
+    <text x="84" y="1000" font-size="11.5" fill="#6B5B85">process isolation · probes · telemetry</text>
+
+    <line x1="388" y1="980" x2="408" y2="980" stroke="#4C1D95" stroke-width="3" marker-end="url(#arrowDeep)"/>
+
+    <rect x="414" y="930" width="260" height="100" rx="18" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="2.5"/>
+    <text x="434" y="960" font-size="14" font-weight="700" fill="#2A0A54">Inference engine</text>
+    <text x="434" y="982" font-size="11.5" fill="#6B5B85">tokens · logits · activations</text>
+    <text x="434" y="1000" font-size="11.5" fill="#6B5B85">KV / context · optional hooks</text>
+
+    <rect x="690" y="930" width="846" height="100" rx="18" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="2.5"/>
+    <text x="720" y="960" font-size="14" font-weight="700" fill="#2A0A54">External / TA3-provided agent</text>
+    <text x="720" y="982" font-size="11.5" fill="#6B5B85">opaque or vendor-exposed interface</text>
+    <text x="720" y="1000" font-size="11.5" fill="#6B5B85">wrapped without assuming model, wrapper, or engine access</text>
+  </g>
+
+  <text x="64" y="1068" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="13" fill="#6B5B85">Logical boundaries are independent of physical placement. A runtime wrapper API is not the contract. Local validation scenarios remain separate from verification.</text>
+</svg>

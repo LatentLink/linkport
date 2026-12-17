@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/link-state.schema.json",
+  "title": "Link State",
+  "description": "Transport-agnostic link/connectivity state report with contact-window and store-and-forward metadata.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "link_state": {
+      "type": "string",
+      "enum": ["connected", "intermittent", "degraded", "partitioned", "offline"]
+    },
+    "contact_window_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "store_forward": {
+      "type": "boolean"
+    },
+    "offline_capable": {
+      "type": "boolean"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "link_state",
+    "store_forward"
+  ],
+  "additionalProperties": false
+}

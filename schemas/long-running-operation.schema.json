@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/long-running-operation.schema.json",
+  "title": "Long-Running Operation",
+  "description": "Asynchronous operation status with progress, cancellation, deadline, terminal result, fallback, and audit reference.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["accepted", "running", "succeeded", "failed", "cancelled", "refused"]
+    },
+    "progress": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "cancellation_allowed": {
+      "type": "boolean"
+    },
+    "deadline": {
+      "type": "string",
+      "minLength": 1
+    },
+    "terminal_result": {
+      "type": "object"
+    },
+    "fallback": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audit_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "operation_id",
+    "service_id",
+    "status",
+    "cancellation_allowed",
+    "deadline"
+  ],
+  "additionalProperties": false
+}

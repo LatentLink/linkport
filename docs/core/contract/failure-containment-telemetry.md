@@ -1,0 +1,68 @@
+---
+title: Failure, Containment, Telemetry
+status: draft
+tags: [linkport, contract, resilience, telemetry]
+---
+
+# Failure, Containment, Telemetry
+
+## Purpose
+
+The adaptor boundary must expose failure and uncertainty signals, accept containment/fallback commands, and emit structured telemetry for evaluation and audit.
+
+## Failure and containment signals
+
+The adaptor emits:
+
+- failure signals;
+- compromise signals;
+- uncertainty signals;
+- conflicting-information signals associated with its agent.
+
+The adaptor accepts:
+
+- health checks;
+- containment/quarantine requests;
+- fallback commands;
+
+and reports resulting state. Policy/authority decision semantics and the authorization model remain open/external; contract-level effectful gate obligations are defined in [Authority and safety gate](authority-safety.md) (`LP-REQ-025`, `LP-REQ-026`).
+
+## Telemetry and audit
+
+The structured telemetry/event interface emits events for:
+
+- agent interactions;
+- session/role state;
+- control actions;
+- failures;
+- configuration/version provenance;
+- evaluation and audit needs.
+
+The event envelope leaves `event_type` open, but Linkport conformance profiles use the following conventional event-type vocabulary: `interaction`, `memory`, `control_message`, `fallback`, `containment`, `failure`, `compromise`, `uncertainty`, `conflict`, `link_state`, `trust_evidence`, and `audit_*` (for example `audit_command`, `audit_mode_transition`, `audit_override`, `audit_containment`, `audit_fallback`). Signal and operational events carry payload identifiers (`signal_id`, `signal_type`, `link_state`, `credential_status`) used to correlate telemetry with the triggering action.
+
+## Ground-truth separation
+
+The telemetry and interaction interfaces distinguish agent-visible data from evaluator-only data. Evaluator ground truth must not be exposed to the agent unless explicitly provided by the environment. This is an engineering guard from the capability-stack boundary, not a direct slide claim; ownership between environment, evaluation harness, and adaptor telemetry should be confirmed.
+
+## Production extension
+
+Production endpoints add:
+
+- link/degraded/offline state reporting and resource/time constraints — see [Resource, time, and link](resource-time-link.md);
+- trust/identity/attestation evidence, provenance, audit/replay, and mode separation — see [Trust, audit, and mode](trust-audit-mode.md);
+- authorization/safety gate and override/abort hooks — see [Authority and safety gate](authority-safety.md).
+
+These extend the same signals/events; they must preserve agent-visible vs evaluator-only separation (`LP-REQ-011`) and DICE properties (`LP-REQ-035`).
+
+## Limits
+
+The adaptor contract does not itself detect every compromise or rogue agent, nor enforce mission alignment. It provides substrate and instrumentation hooks for the layers that do. See [Failure and adversary model](../../program/context/failure-and-adversary-model.md).
+
+## Requirements
+
+- `LP-REQ-008` — emit failure, compromise, uncertainty, and conflicting-information signals.
+- `LP-REQ-009` — accept health, containment, and fallback commands and report resulting state.
+- `LP-REQ-010` — structured telemetry/event interface.
+- `LP-REQ-011` — distinguish agent-visible data from evaluator-only data.
+
+See [Local Adaptor Contract](local-adaptor-contract.md) and [Requirements](../requirements/requirements.md).

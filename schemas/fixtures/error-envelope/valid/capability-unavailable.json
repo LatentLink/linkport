@@ -1,0 +1,14 @@
+{
+  "error_id": "err-001",
+  "code": "CAPABILITY_UNAVAILABLE",
+  "category": "capability_unavailable",
+  "message": "requested capability is unavailable",
+  "capability": "context_memory",
+  "retryable": false,
+  "details": {
+    "capability": "context_memory"
+  },
+  "timestamp": "2026-12-17T12:00:00Z",
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0"
+}

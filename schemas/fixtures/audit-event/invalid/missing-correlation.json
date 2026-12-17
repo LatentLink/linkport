@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "audit_id": "audit-002",
+  "event_type": "audit_authorization",
+  "actor": "agent-001",
+  "endpoint_id": "adaptor-001",
+  "mode": "simulation",
+  "visibility": "evaluator",
+  "provenance": {
+    "source": "adaptor-001"
+  },
+  "timebase": "endpoint-utc",
+  "timestamp": "2026-12-17T12:00:00Z",
+  "outcome": "refused",
+  "evidence": {}
+}

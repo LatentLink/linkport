@@ -1,0 +1,17 @@
+{
+  "profile_id": "open-deep-v1",
+  "kind": "full_access",
+  "required_access": [
+    "model_weights",
+    "logits"
+  ],
+  "optional_features": [
+    "kv_cache"
+  ],
+  "unsupported": [
+    "training"
+  ],
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "manifest_version": "1.0.0"
+}

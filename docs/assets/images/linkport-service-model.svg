@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1160" width="1600" height="1160" role="img" aria-label="Linkport endpoint and service model">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF8FF"/>
+      <stop offset="1" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4C1D95"/>
+      <stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6D28D9"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5B21B6"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4C1D95" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowDeep" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4C1D95"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="1592" height="1152" rx="36" fill="url(#bg)" stroke="#E9D5FF" stroke-width="4"/>
+
+  <text x="64" y="62" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#6D28D9">LINKPORT · SERVICE MODEL</text>
+  <text x="64" y="108" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="38" font-weight="700" fill="#2A0A54">One endpoint, many service ports, domain-neutral core</text>
+  <text x="64" y="142" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="17" fill="#6B5B85">Northbound service classes, endpoint adaptor, southbound bindings, and domain profile packs.</text>
+
+  <!-- Collective side -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="180" width="1472" height="78" rx="20" fill="url(#deep)" filter="url(#shadow)"/>
+    <text x="94" y="213" font-size="18" font-weight="700" fill="#FFFFFF">COLLECTIVE · MISSION · EVALUATION</text>
+    <text x="94" y="238" font-size="13.5" fill="#F3E8FF">coordination · local control · task/plan/context · evaluation/simulation · audit · mission oversight</text>
+    <text x="1506" y="213" text-anchor="end" font-size="12" font-weight="700" letter-spacing="1" fill="#67E8F9">NORTHBOUND</text>
+  </g>
+
+  <line x1="800" y1="258" x2="800" y2="292" stroke="#4C1D95" stroke-width="4" marker-end="url(#arrowDeep)"/>
+
+  <!-- Service port taxonomy -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <text x="94" y="324" font-size="16" font-weight="700" fill="#6D28D9">NORTHBOUND SERVICE CLASSES</text>
+
+    <!-- Row 1 of 2 cards -->
+    <rect x="94" y="336" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="112" y="363" font-size="13.5" font-weight="700" fill="#2A0A54">Inference / agent</text>
+    <text x="112" y="385" font-size="11" fill="#6B5B85">reason · plan · VLA · policy</text>
+    <text x="112" y="400" font-size="11" fill="#6B5B85">open/deep · closed/shallow</text>
+
+    <rect x="378" y="336" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="396" y="363" font-size="13.5" font-weight="700" fill="#2A0A54">Observation / perception</text>
+    <text x="396" y="385" font-size="11" fill="#6B5B85">telemetry · imagery · tracks</text>
+    <text x="396" y="400" font-size="11" fill="#6B5B85">sonar · radar · inventory</text>
+
+    <rect x="662" y="336" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="680" y="363" font-size="13.5" font-weight="700" fill="#2A0A54">Action / effector</text>
+    <text x="680" y="385" font-size="11" fill="#6B5B85">gated command / action</text>
+    <text x="680" y="400" font-size="11" fill="#6B5B85">risk · reversibility · audit</text>
+
+    <rect x="946" y="336" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="964" y="363" font-size="13.5" font-weight="700" fill="#2A0A54">Coordination / task</text>
+    <text x="964" y="385" font-size="11" fill="#6B5B85">task · capability · evidence</text>
+    <text x="964" y="400" font-size="11" fill="#6B5B85">shared plan / context</text>
+
+    <rect x="1230" y="336" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1248" y="363" font-size="13.5" font-weight="700" fill="#2A0A54">Control / alignment</text>
+    <text x="1248" y="385" font-size="11" fill="#6B5B85">role/session · uncertainty</text>
+    <text x="1248" y="400" font-size="11" fill="#6B5B85">expectations · interventions/fallback</text>
+
+    <!-- Row 2 of 2 cards -->
+    <rect x="94" y="426" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="112" y="453" font-size="13.5" font-weight="700" fill="#2A0A54">Safety / authority</text>
+    <text x="112" y="475" font-size="11" fill="#6B5B85">constraints · ROE refs</text>
+    <text x="112" y="490" font-size="11" fill="#6B5B85">authorization/lease · override/abort</text>
+
+    <rect x="378" y="426" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="396" y="453" font-size="13.5" font-weight="700" fill="#2A0A54">Resource / link / time</text>
+    <text x="396" y="475" font-size="11" fill="#6B5B85">compute · energy · bandwidth</text>
+    <text x="396" y="490" font-size="11" fill="#6B5B85">link state · deadlines · timebase</text>
+
+    <rect x="662" y="426" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="680" y="453" font-size="13.5" font-weight="700" fill="#2A0A54">Trust / identity</text>
+    <text x="680" y="475" font-size="11" fill="#6B5B85">identity · attestation evidence</text>
+    <text x="680" y="490" font-size="11" fill="#6B5B85">revocation · provenance</text>
+
+    <rect x="946" y="426" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="964" y="453" font-size="13.5" font-weight="700" fill="#2A0A54">Audit / observability</text>
+    <text x="964" y="475" font-size="11" fill="#6B5B85">events · provenance · replay</text>
+    <text x="964" y="490" font-size="11" fill="#6B5B85">ground-truth separation</text>
+
+    <rect x="1230" y="426" width="268" height="74" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1248" y="453" font-size="13.5" font-weight="700" fill="#2A0A54">Simulation / evaluation</text>
+    <text x="1248" y="475" font-size="11" fill="#6B5B85">env I/O · abstract tools/sensors</text>
+    <text x="1248" y="490" font-size="11" fill="#6B5B85">evaluator results refused on reads</text>
+  </g>
+
+  <!-- Endpoint adaptor bar -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="528" width="1472" height="96" rx="22" fill="url(#mid)" filter="url(#shadow)"/>
+    <text x="94" y="562" font-size="20" font-weight="700" fill="#FFFFFF">LINKPORT ENDPOINT ADAPTOR</text>
+    <text x="94" y="590" font-size="13.5" fill="#F3E8FF">service registry · Service Capability Descriptors · state/provenance · modes (simulation / rehearsal / shadow / live) · authorization/constraint gate</text>
+    <text x="94" y="610" font-size="12.5" fill="#EDE9FE">read-only query/observe vs effectful command/action · long-running operations · failure/fallback · structured errors</text>
+  </g>
+
+  <line x1="800" y1="624" x2="800" y2="658" stroke="#4C1D95" stroke-width="4" marker-end="url(#arrowDeep)"/>
+
+  <!-- Southbound bindings -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <text x="94" y="688" font-size="16" font-weight="700" fill="#6D28D9">SOUTHBOUND BINDING PROFILES · provider-facing, transport-agnostic</text>
+
+    <!-- Southbound row 1 -->
+    <rect x="94" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="110" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Open / deep backend</text>
+    <text x="110" y="748" font-size="9.5" fill="#6B5B85">optional deep hooks</text>
+
+    <rect x="336" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="352" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Closed / shallow API</text>
+    <text x="352" y="748" font-size="9.5" fill="#6B5B85">vendor API · TA3 opaque agent</text>
+
+    <rect x="578" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="594" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Mock / reference</text>
+    <text x="594" y="748" font-size="9.5" fill="#6B5B85">fault-injection reference</text>
+
+    <rect x="820" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="836" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Sensors / perception</text>
+    <text x="836" y="748" font-size="9.5" fill="#6B5B85">telemetry · imagery · sonar/radar</text>
+
+    <rect x="1062" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1078" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Actuators / effectors</text>
+    <text x="1078" y="748" font-size="9.5" fill="#6B5B85">platform control · payload</text>
+
+    <rect x="1304" y="702" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1320" y="727" font-size="11.5" font-weight="700" fill="#2A0A54">Mission / logistics</text>
+    <text x="1320" y="748" font-size="9.5" fill="#6B5B85">mission · dispatch · database</text>
+
+    <!-- Southbound row 2 -->
+    <rect x="94" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="110" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Policy / authority</text>
+    <text x="110" y="824" font-size="9.5" fill="#6B5B85">external decisions · constraints</text>
+
+    <rect x="336" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="352" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Link / resource / time</text>
+    <text x="352" y="824" font-size="9.5" fill="#6B5B85">link · budget · clock/timebase</text>
+
+    <rect x="578" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="594" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Trust / identity</text>
+    <text x="594" y="824" font-size="9.5" fill="#6B5B85">evidence · credentials · revocation</text>
+
+    <rect x="820" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="836" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Audit sink</text>
+    <text x="836" y="824" font-size="9.5" fill="#6B5B85">validated event retention/forwarding</text>
+
+    <rect x="1062" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1078" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Simulation environment</text>
+    <text x="1078" y="824" font-size="9.5" fill="#6B5B85">abstract tools/sensors/actuators</text>
+
+    <rect x="1304" y="778" width="216" height="64" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1320" y="803" font-size="11.5" font-weight="700" fill="#2A0A54">Legacy / domain gateway</text>
+    <text x="1320" y="824" font-size="9.5" fill="#6B5B85">provider-specific bridge</text>
+  </g>
+
+  <!-- Domain profiles band -->
+  <g font-family="Open Sans, Inter, Segoe UI, sans-serif">
+    <rect x="64" y="876" width="1472" height="174" rx="24" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="3" filter="url(#shadow)"/>
+    <text x="94" y="914" font-size="18" font-weight="700" fill="#6D28D9">DOMAIN PROFILE PACKS · semantic extensions, not core forks</text>
+    <text x="94" y="938" font-size="12.5" fill="#6B5B85">descriptors · constraints · mock domain services · domain conformance criteria · southbound binding assumptions · traceability</text>
+
+    <rect x="94" y="956" width="188" height="70" rx="14" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="2"/>
+    <text x="110" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Generic</text>
+    <text x="110" y="998" font-size="9.2" fill="#6B5B85">reference observation</text>
+    <text x="110" y="1013" font-size="9.2" fill="#6B5B85">gated generic action</text>
+
+    <rect x="301" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="317" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Air</text>
+    <text x="317" y="998" font-size="9.2" fill="#6B5B85">telemetry · waypoint</text>
+    <text x="317" y="1013" font-size="9.2" fill="#6B5B85">geofence · envelope</text>
+
+    <rect x="508" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="524" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Land</text>
+    <text x="524" y="998" font-size="9.2" fill="#6B5B85">telemetry · mobility</text>
+    <text x="524" y="1013" font-size="9.2" fill="#6B5B85">geofence · terrain</text>
+
+    <rect x="715" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="731" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Sea</text>
+    <text x="731" y="998" font-size="9.2" fill="#6B5B85">sonar · maneuver</text>
+    <text x="731" y="1013" font-size="9.2" fill="#6B5B85">comms-denied · envelope</text>
+
+    <rect x="922" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="938" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Space</text>
+    <text x="938" y="998" font-size="9.2" fill="#6B5B85">telemetry · payload</text>
+    <text x="938" y="1013" font-size="9.2" fill="#6B5B85">contact windows · power/thermal</text>
+
+    <rect x="1129" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1145" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Logistics</text>
+    <text x="1145" y="998" font-size="9.2" fill="#6B5B85">inventory · dispatch</text>
+    <text x="1145" y="1013" font-size="9.2" fill="#6B5B85">cargo · route · degraded comms</text>
+
+    <rect x="1336" y="956" width="188" height="70" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="2"/>
+    <text x="1352" y="980" font-size="12.5" font-weight="700" fill="#2A0A54">Effects</text>
+    <text x="1352" y="998" font-size="9.2" fill="#6B5B85">track observe · effect request</text>
+    <text x="1352" y="1013" font-size="8.8" fill="#6B5B85">gated action · no targeting logic</text>
+  </g>
+
+  <text x="64" y="1084" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="12.5" fill="#6B5B85">Core remains domain-neutral. P2P wire formats, transport, routing, domain autonomy algorithms, and policy decisions stay out of the core contract.</text>
+  <text x="64" y="1106" font-family="Open Sans, Inter, Segoe UI, sans-serif" font-size="11.5" fill="#6B5B85">Open contract items: guarantee-contract schema; dedicated evaluator-only channel; perturbation injection. Evaluator-only results are refused on agent-visible read ports.</text>
+</svg>

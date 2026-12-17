@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "resource_id": "resource://platform/compute",
+  "kind": "compute",
+  "budget": 100,
+  "usage": 42.5,
+  "unit": "percent",
+  "priority": "high",
+  "updated_at": "2026-12-17T12:00:00Z"
+}

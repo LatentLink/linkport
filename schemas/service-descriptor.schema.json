@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://latentlink.github.io/linkport/schemas/service-descriptor.schema.json",
+  "title": "Service Capability Descriptor",
+  "description": "Machine-readable description of one northbound service port, its interfaces, authority, effect, timing, resource, link, failure, telemetry, trust, and version compatibility metadata.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "endpoint_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_class": {
+      "type": "string",
+      "enum": [
+        "inference_agent",
+        "observation_perception",
+        "action_effector",
+        "coordination_task",
+        "control_alignment",
+        "safety_authority",
+        "resource_link_time",
+        "trust_identity",
+        "audit_observability",
+        "simulation_evaluation"
+      ]
+    },
+    "domain_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "access_profile": {
+      "type": "string",
+      "enum": ["open_deep", "closed_shallow", "mock_simulated"]
+    },
+    "conformance_profile": {
+      "type": "string",
+      "minLength": 1
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["query", "observe", "subscribe", "stream", "event", "command", "long_running", "cancel"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "supported_modes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["simulation", "rehearsal", "shadow", "live"]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "schema_refs": {
+      "$ref": "#/$defs/schema_refs"
+    },
+    "semantics": {
+      "$ref": "#/$defs/semantics"
+    },
+    "constraints_ref": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "authority": {
+      "$ref": "#/$defs/authority"
+    },
+    "effect": {
+      "$ref": "#/$defs/effect"
+    },
+    "timing": {
+      "$ref": "#/$defs/timing"
+    },
+    "resources": {
+      "$ref": "#/$defs/resources"
+    },
+    "link": {
+      "$ref": "#/$defs/link"
+    },
+    "failure": {
+      "$ref": "#/$defs/failure"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/telemetry"
+    },
+    "trust": {
+      "$ref": "#/$defs/trust"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "deprecated": {
+      "type": "boolean"
+    },
+    "deprecation": {
+      "$ref": "#/$defs/deprecation"
+    },
+    "compatibility": {
+      "$ref": "#/$defs/compatibility"
+    }
+  },
+  "required": [
+    "schema_version",
+    "contract_version",
+    "service_id",
+    "endpoint_id",
+    "service_class",
+    "domain_profile",
+    "service_version",
+    "access_profile",
+    "conformance_profile",
+    "interfaces",
+    "supported_modes",
+    "schema_refs",
+    "semantics",
+    "constraints_ref",
+    "authority",
+    "effect",
+    "timing",
+    "resources",
+    "link",
+    "failure",
+    "telemetry",
+    "trust",
+    "limitations",
+    "deprecated",
+    "compatibility"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "schema_refs": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "output": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observation": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "semantics": {
+      "type": "object",
+      "properties": {
+        "preconditions_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postconditions_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completion_evidence_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "authorization_required": {
+          "type": "boolean"
+        },
+        "authorization_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "human_override": {
+          "type": "boolean"
+        },
+        "lease_allowed": {
+          "type": "boolean"
+        }
+      },
+      "required": ["authorization_required"],
+      "additionalProperties": false
+    },
+    "effect": {
+      "type": "object",
+      "properties": {
+        "effect_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reversible": {
+          "type": "boolean"
+        },
+        "idempotency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side_effects": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": ["effect_class", "risk_class", "reversible", "idempotency"],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "deadline": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "latency_budget": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "freshness": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        },
+        "timebase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validity_window": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "budget_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cost": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "link": {
+      "type": "object",
+      "properties": {
+        "required_connectivity": {
+          "type": "string",
+          "enum": ["connected", "intermittent", "degraded", "partitioned", "offline"]
+        },
+        "offline_capable": {
+          "type": "boolean"
+        },
+        "store_forward": {
+          "type": "boolean"
+        },
+        "delay_tolerance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9]+([.][0-9]+)?(ns|us|µs|ms|s|m|h))+$"
+        }
+      },
+      "required": ["required_connectivity", "offline_capable"],
+      "additionalProperties": false
+    },
+    "failure": {
+      "type": "object",
+      "properties": {
+        "failure_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "degraded_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fallback": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abort": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "telemetry": {
+      "type": "object",
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "visibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["agent", "evaluator"]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "provenance": {
+          "type": "boolean"
+        },
+        "replay": {
+          "type": "boolean"
+        }
+      },
+      "required": ["events"],
+      "additionalProperties": false
+    },
+    "trust": {
+      "type": "object",
+      "properties": {
+        "identity_required": {
+          "type": "boolean"
+        },
+        "attestation_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revocation_handling": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["identity_required"],
+      "additionalProperties": false
+    },
+    "deprecation": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replacement_service_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "removal_contract_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": ["reason"],
+      "additionalProperties": false
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "min_contract_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "max_contract_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "required": ["min_contract_version"],
+      "additionalProperties": false
+    }
+  }
+}

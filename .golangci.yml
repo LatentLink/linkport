@@ -1,0 +1,291 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - depguard
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - nilnil
+    - noctx
+    - nolintlint
+    - revive
+    - unconvert
+  settings:
+    depguard:
+      rules:
+        contract:
+          list-mode: strict
+          files:
+            - "**/contract/{**/,}*.go"
+            - "!**/contract/schema/{**/,}*.go"
+            - "!**/contract/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+        contract-tests:
+          list-mode: strict
+          files:
+            - "**/contract/{**/,}*_test.go"
+            - "!**/contract/schema/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+            - github.com/LatentLink/linkport/testkit
+        contract-schema:
+          list-mode: strict
+          files:
+            - "**/contract/schema/{**/,}*.go"
+            - "!**/contract/schema/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+            - github.com/santhosh-tekuri/jsonschema/v6
+        contract-schema-tests:
+          list-mode: strict
+          files:
+            - "**/contract/schema/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+            - github.com/santhosh-tekuri/jsonschema/v6
+            - github.com/LatentLink/linkport/testkit
+        ports:
+          list-mode: strict
+          files:
+            - "**/ports/{**/,}*.go"
+            - "!**/conformance/harnessports/{**/,}*.go"
+            - "!**/ports/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+        ports-tests:
+          list-mode: strict
+          files:
+            - "**/ports/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/testkit
+        endpoint:
+          list-mode: strict
+          files:
+            - "**/endpoint/{**/,}*.go"
+            - "!**/endpoint/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/endpoint
+        endpoint-tests:
+          list-mode: strict
+          files:
+            - "**/endpoint/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/endpoint
+            - github.com/LatentLink/linkport/testkit
+            - github.com/LatentLink/linkport/adapters/driven/mock
+        adapters:
+          list-mode: lax
+          files:
+            - "**/adapters/{**/,}*.go"
+            - "!**/adapters/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/conformance/harnessports
+          deny:
+            - pkg: github.com/LatentLink/linkport/endpoint
+              desc: adapters must not import core endpoint internals
+            - pkg: github.com/LatentLink/linkport/conformance
+              desc: adapters must not import conformance internals
+            - pkg: github.com/LatentLink/linkport/domainprofiles
+              desc: adapters must not import domain profile packs
+            - pkg: github.com/LatentLink/linkport/testkit
+              desc: production adapters must not import testkit
+        adapters-tests:
+          list-mode: lax
+          files:
+            - "**/adapters/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/conformance/harnessports
+            - github.com/LatentLink/linkport/testkit
+            - github.com/LatentLink/linkport/adapters/driven/mock
+            - github.com/LatentLink/linkport/adapters/driven/simulation
+          deny:
+            - pkg: github.com/LatentLink/linkport/endpoint
+              desc: adapter tests should use ports, not endpoint internals
+            - pkg: github.com/LatentLink/linkport/domainprofiles
+              desc: adapter tests must not import domain profile packs
+        conformance:
+          list-mode: strict
+          files:
+            - "**/conformance/{**/,}*.go"
+            - "!**/conformance/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/conformance
+            - github.com/LatentLink/linkport/conformance/harnessports
+            - github.com/LatentLink/linkport/conformance/profiles/core
+            - github.com/LatentLink/linkport/conformance/report
+            - github.com/LatentLink/linkport/conformance/runner
+            - github.com/LatentLink/linkport/domainprofiles
+        conformance-tests:
+          list-mode: strict
+          files:
+            - "**/conformance/{**/,}*_test.go"
+            - "!**/conformance/harnessports/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/conformance
+            - github.com/LatentLink/linkport/conformance/harnessports
+            - github.com/LatentLink/linkport/conformance/profiles/core
+            - github.com/LatentLink/linkport/conformance/report
+            - github.com/LatentLink/linkport/conformance/runner
+            - github.com/LatentLink/linkport/domainprofiles
+            - github.com/LatentLink/linkport/testkit
+            - github.com/LatentLink/linkport/adapters/driven/mock
+            - github.com/LatentLink/linkport/adapters/driven/simulation
+            - github.com/LatentLink/linkport/adapters/driven/observation
+            - github.com/LatentLink/linkport/adapters/driven/action
+            - github.com/LatentLink/linkport/adapters/driven/policy
+            - github.com/LatentLink/linkport/adapters/driven/link
+            - github.com/LatentLink/linkport/adapters/driven/trust
+            - github.com/LatentLink/linkport/adapters/driven/audit
+            - github.com/LatentLink/linkport/adapters/driven/inference/opendeep
+            - github.com/LatentLink/linkport/adapters/driven/inference/closedshallow
+            - github.com/LatentLink/linkport/adapters/driving/testdriver
+            - github.com/LatentLink/linkport/adapters/driving/inproc
+            - github.com/LatentLink/linkport/endpoint
+        conformance-ports:
+          list-mode: strict
+          files:
+            - "**/conformance/harnessports/{**/,}*.go"
+            - "!**/conformance/harnessports/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/conformance/harnessports
+        conformance-ports-tests:
+          list-mode: strict
+          files:
+            - "**/conformance/harnessports/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/conformance/harnessports
+            - github.com/LatentLink/linkport/testkit
+        domainprofiles:
+          list-mode: strict
+          files:
+            - "**/domainprofiles/{**/,}*.go"
+            - "!**/domainprofiles/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/domainprofiles
+        domainprofiles-tests:
+          list-mode: strict
+          files:
+            - "**/domainprofiles/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/domainprofiles
+            - github.com/LatentLink/linkport/testkit
+        testkit:
+          list-mode: strict
+          files:
+            - "**/testkit/{**/,}*.go"
+            - "!**/testkit/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/testkit
+        testkit-tests:
+          list-mode: strict
+          files:
+            - "**/testkit/{**/,}*_test.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/ports
+            - github.com/LatentLink/linkport/testkit
+        cmd:
+          list-mode: strict
+          files:
+            - "**/cmd/{**/,}*.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport
+        tools:
+          list-mode: lax
+          files:
+            - "**/tools/{**/,}*.go"
+          allow:
+            - $gostd
+            - github.com/LatentLink/linkport/contract
+            - github.com/LatentLink/linkport/contract/schema
+          deny:
+            - pkg: github.com/LatentLink/linkport/endpoint
+              desc: tools must not import endpoint runtime
+            - pkg: github.com/LatentLink/linkport/adapters
+              desc: tools must not import adapters
+            - pkg: github.com/LatentLink/linkport/domainprofiles
+              desc: tools must not import domain profile packs
+            - pkg: github.com/LatentLink/linkport/testkit
+              desc: tools must not import testkit
+  exclusions:
+    generated: strict
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters:
+          - gosec
+          - errcheck
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/LatentLink/linkport
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
