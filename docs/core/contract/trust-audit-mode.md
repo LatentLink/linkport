@@ -40,8 +40,9 @@ Audit events include timebase/timestamp, classification/visibility, actor/endpoi
 | **Shadow** | Observe/evaluate live context without effectful execution | No effectful commands; advisory only |
 | **Live** | Operational execution | Effectful actions require authorization gate; evaluator ground truth must not be accessible; mode transition audited |
 
-- Mode is explicit in manifests/sessions/commands.
-- Transition to `live` or enabling effectful behavior requires explicit authorization and is audited.
+- Mode is explicit in manifests/sessions/commands; the endpoint default mode is **simulation** (Order-0 O0-16).
+- Transition to `live` or enabling effectful behavior requires explicit authorization and is audited. `certification_claim: none`: verification is contract/runtime verification only, not DICE simulation validation or operational certification (`LP-CON-004`).
+- v1 is one agent/binding per endpoint (Order-0 O0-22); `TrustEvidence` has no scope/time fields in v1, and endpoint containment/quarantine state is not fed into `TrustEvidence` or peers (O0-08/O0-20).
 - Simulation/evaluation artifacts must not leak into live agent-visible interfaces.
 - Standard northbound service read ports are agent-visible; results declaring `visibility: evaluator` are refused on those ports. Evaluator-only access requires a separate, explicitly modeled interface.
 

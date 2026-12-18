@@ -25,7 +25,7 @@ Source anchors:
 
 ## Open points
 
-- The concrete schema and semantics of the guarantee contract remain open. The current Go plug carries generic `ControlMessage` kinds and payloads (`message_id`, `kind`, `payload`, `provenance`); no typed guarantee-contract schema or validator is implemented yet.
+- The concrete schema and semantics of the guarantee contract remain open. The current Go plug carries generic `ControlMessage` kinds and payloads (`message_id`, `kind`, `payload`, `provenance`); no typed guarantee-contract schema or validator is implemented yet. **Order-0 O0-07:** in v1, control outcomes and guarantee metadata return to coordination through existing generic `ControlMessage` kinds/payload convention (no Linkport control-result port or schema change); the typed schema remains deferred.
 - Open-weight and closed-model control differ in available hooks; the contract must reflect declared capabilities rather than assume deep access.
 - Current role/activation steering methods assume simple single-request prompts rather than multi-turn tasks requiring continuous control (§11 slide 13); open/deep hook availability does not imply long-horizon control is solved.
 - The control-vs-agility trade-off is evaluated outside this contract.

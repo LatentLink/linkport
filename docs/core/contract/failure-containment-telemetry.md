@@ -16,6 +16,7 @@ The adaptor emits:
 
 - failure signals;
 - compromise signals;
+- rogue signals (label-only in v1 per Order-0 O0-03; `details.condition=rogue` on `compromise` remains accepted for compatibility; no distinct routing/containment/policy semantics yet);
 - uncertainty signals;
 - conflicting-information signals associated with its agent.
 
@@ -66,7 +67,7 @@ These extensions are optional/backward-compatible and do not change existing pro
 
 ## Limits
 
-The adaptor contract does not itself detect every compromise or rogue agent, nor enforce mission alignment. It provides substrate and instrumentation hooks for the layers that do. See [Failure and adversary model](../../program/context/failure-and-adversary-model.md).
+The adaptor contract does not itself detect every compromise or rogue agent, nor enforce mission alignment. It provides substrate and instrumentation hooks for the layers that do. Linkport endpoint containment remains effectful-service/live-transition only; no-egress gating is a Convoy/composition obligation using Quay `EgressAllowed`/`ScopeEgressAllowed` (Order-0 O0-06), not a Linkport property. See [Failure and adversary model](../../program/context/failure-and-adversary-model.md).
 
 ## Requirements
 
