@@ -156,6 +156,7 @@ func (e *Endpoint) ReleaseContainment(ctx context.Context, request contract.Cont
 	if strings.TrimSpace(request.Reason) == "" {
 		return contract.LifecycleHealth{}, e.malformed("containment release reason must not be empty", "containment_release")
 	}
+	e.resolveProviderTimebaseID(ctx)
 	e.mu.Lock()
 	if err := e.requireActiveLocked(); err != nil {
 		e.mu.Unlock()
@@ -186,11 +187,24 @@ func (e *Endpoint) ReleaseContainment(ctx context.Context, request contract.Cont
 		e.mu.Unlock()
 		return contract.LifecycleHealth{}, err
 	}
+	wasBlocked := e.effectfulBlocked
+	previousReason := e.health.Reason
 	e.effectfulBlocked = false
-	e.operatorDegraded = false
+	if wasBlocked {
+		e.operatorDegraded = false
+	}
 	state := contract.LifecycleRunning
 	healthStatus := contract.HealthOK
 	reasonPtr := (*string)(nil)
+	if e.operatorDegraded {
+		state = contract.LifecycleDegraded
+		healthStatus = contract.HealthDegraded
+		if previousReason != nil && strings.TrimSpace(*previousReason) != "" {
+			reasonPtr = previousReason
+		} else {
+			reasonPtr = new("operator degraded")
+		}
+	}
 	if len(e.degradedSources) > 0 {
 		keys := make([]string, 0, len(e.degradedSources))
 		for key := range e.degradedSources {
