@@ -32,7 +32,10 @@ type Options struct {
 	Constraints             ports.ConstraintEvaluator
 	ResourceLinkTime        ports.ResourceLinkTimeProvider
 	Trust                   ports.TrustProvider
-	Now                     func() time.Time
+	// Containment optionally receives southbound Containment/Release callbacks
+	// so endpoint containment and runtime/backend containment stay paired.
+	Containment ports.ContainmentProvider
+	Now         func() time.Time
 	// RetentionLimit bounds retained telemetry and typed audit events; values
 	// <= 0 use DefaultRetentionLimit.
 	RetentionLimit int
@@ -70,15 +73,16 @@ type Endpoint struct {
 }
 
 var (
-	_ ports.LifecyclePort          = (*Endpoint)(nil)
-	_ ports.CapabilityPort         = (*Endpoint)(nil)
-	_ ports.AgentInteractionPort   = (*Endpoint)(nil)
-	_ ports.MemoryContextPort      = (*Endpoint)(nil)
-	_ ports.SimulationPort         = (*Endpoint)(nil)
-	_ ports.CoordinationPort       = (*Endpoint)(nil)
-	_ ports.LocalControlPort       = (*Endpoint)(nil)
-	_ ports.FailureContainmentPort = (*Endpoint)(nil)
-	_ ports.TelemetryPort          = (*Endpoint)(nil)
+	_ ports.LifecyclePort                 = (*Endpoint)(nil)
+	_ ports.CapabilityPort                = (*Endpoint)(nil)
+	_ ports.AgentInteractionPort          = (*Endpoint)(nil)
+	_ ports.MemoryContextPort             = (*Endpoint)(nil)
+	_ ports.SimulationPort                = (*Endpoint)(nil)
+	_ ports.CoordinationPort              = (*Endpoint)(nil)
+	_ ports.LocalControlPort              = (*Endpoint)(nil)
+	_ ports.FailureContainmentPort        = (*Endpoint)(nil)
+	_ ports.FailureContainmentReleasePort = (*Endpoint)(nil)
+	_ ports.TelemetryPort                 = (*Endpoint)(nil)
 )
 
 // New constructs a core Endpoint. RequiredContractVersion defaults to

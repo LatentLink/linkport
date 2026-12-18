@@ -68,6 +68,14 @@ type FailureContainmentPort interface {
 	Fallback(ctx context.Context, request contract.FallbackRequest) (contract.LifecycleHealth, error)
 }
 
+// FailureContainmentReleasePort is an optional northbound extension that
+// releases reversible containment/operator-degraded latches without
+// deregistering the endpoint or destroying registered services/leases. Trust/
+// link degraded sources remain preserved. Optional/backward-compatible.
+type FailureContainmentReleasePort interface {
+	ReleaseContainment(ctx context.Context, request contract.ContainmentRequest) (contract.LifecycleHealth, error)
+}
+
 // TelemetryPort exposes structured telemetry events emitted by the adaptor
 // (LP-REQ-010, LP-REQ-011).
 type TelemetryPort interface {

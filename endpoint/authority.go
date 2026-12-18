@@ -193,7 +193,21 @@ func (e *Endpoint) safetyHook(ctx context.Context, kind, reason string) (contrac
 	e.health = health
 	e.effectfulBlocked = true
 	e.operatorDegraded = true
+	provider := e.options.Containment
+	manifest := *e.manifest
 	e.mu.Unlock()
+	propagation := "not_configured"
+	var propagationErr error
+	if provider != nil {
+		req := contract.ContainmentRequest{RequestID: "safety-" + kind, Reason: kind + ": " + reason, Provenance: contract.Provenance{Source: "operator"}}
+		if err := provider.ContainContainment(ctx, req); err != nil {
+			propagation = "failed"
+			propagationErr = e.mapBackendError("safety_hook", "CONTAINMENT_PROPAGATION_ERROR", err)
+		} else {
+			propagation = "succeeded"
+		}
+	}
+	_ = manifest
 	eventType := contract.AuditEventTypeAbort
 	if kind == "override" {
 		eventType = contract.AuditEventTypeOverride
@@ -204,8 +218,12 @@ func (e *Endpoint) safetyHook(ctx context.Context, kind, reason string) (contrac
 		"outcome":           "degraded",
 		"effectful_blocked": true,
 		"actor":             "operator",
+		"propagation":       propagation,
 	}); err != nil {
 		return contract.LifecycleHealth{}, err
+	}
+	if propagationErr != nil {
+		return contract.LifecycleHealth{}, propagationErr
 	}
 	return cloneHealth(health), nil
 }
