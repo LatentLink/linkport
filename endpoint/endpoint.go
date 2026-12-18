@@ -62,6 +62,8 @@ type Endpoint struct {
 	effectfulBlocked  bool
 	degradedSources   map[string]string
 	operatorDegraded  bool
+	fallbackDegraded  bool
+	fallbackReason    string
 	timebaseID        string
 	timebaseResolved  bool
 
@@ -209,6 +211,8 @@ func (e *Endpoint) clearRegistrationStateLocked() {
 func (e *Endpoint) resetOperationalTrackingLocked() {
 	e.degradedSources = make(map[string]string)
 	e.operatorDegraded = false
+	e.fallbackDegraded = false
+	e.fallbackReason = ""
 }
 
 func (e *Endpoint) appendEventLocked(eventType, severity string, payload map[string]any) contract.EventEnvelope {

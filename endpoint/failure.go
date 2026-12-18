@@ -191,7 +191,7 @@ func (e *Endpoint) ReleaseContainment(ctx context.Context, request contract.Cont
 	previousReason := e.health.Reason
 	e.effectfulBlocked = false
 	if wasBlocked {
-		e.operatorDegraded = false
+		e.operatorDegraded = e.fallbackDegraded
 	}
 	state := contract.LifecycleRunning
 	healthStatus := contract.HealthOK
@@ -199,9 +199,12 @@ func (e *Endpoint) ReleaseContainment(ctx context.Context, request contract.Cont
 	if e.operatorDegraded {
 		state = contract.LifecycleDegraded
 		healthStatus = contract.HealthDegraded
-		if previousReason != nil && strings.TrimSpace(*previousReason) != "" {
+		switch {
+		case e.fallbackDegraded && strings.TrimSpace(e.fallbackReason) != "":
+			reasonPtr = new(e.fallbackReason)
+		case previousReason != nil && strings.TrimSpace(*previousReason) != "":
 			reasonPtr = previousReason
-		} else {
+		default:
 			reasonPtr = new("operator degraded")
 		}
 	}
@@ -311,6 +314,8 @@ func (e *Endpoint) Fallback(ctx context.Context, request contract.FallbackReques
 	}
 	e.health = health
 	e.operatorDegraded = true
+	e.fallbackDegraded = true
+	e.fallbackReason = reason
 	event := e.appendEventLocked("fallback", "warning", map[string]any{
 		"request_id": request.RequestID,
 		"reason":     request.Reason,

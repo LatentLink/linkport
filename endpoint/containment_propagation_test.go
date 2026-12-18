@@ -3,6 +3,7 @@ package endpoint_test
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 
 	"github.com/LatentLink/linkport/contract"
@@ -105,5 +106,65 @@ func TestEndpointContainmentPropagationAndRelease(t *testing.T) {
 	provider.err = nil
 	if _, err := ep2.Contain(context.Background(), contract.ContainmentRequest{RequestID: "contain-2", Reason: "again"}); err != nil {
 		t.Fatalf("Contain(after failed release) = %v", err)
+	}
+}
+
+func TestReleaseContainmentPreservesIndependentFallbackState(t *testing.T) {
+	deps := newTestDeps()
+	provider := &recordingContainmentProvider{}
+	opts := deps.options()
+	opts.Containment = provider
+	ep, err := endpoint.New(opts)
+	if err != nil {
+		t.Fatalf("endpoint.New() = %v", err)
+	}
+	registerAndStart(t, ep)
+	contain := contract.ContainmentRequest{
+		RequestID: "contain-f1", Reason: "scope containment", Scope: "agent-scope",
+		Provenance: contract.Provenance{Source: "controller"},
+	}
+	fallback := contract.FallbackRequest{
+		RequestID: "fallback-f1", Reason: "model unsafe", Fallback: "safe-mode",
+		Provenance: contract.Provenance{Source: "controller"},
+	}
+	release := contract.ContainmentRequest{
+		RequestID: "release-f1", Reason: "operator release", Scope: "agent-scope",
+		Provenance: contract.Provenance{Source: "controller"},
+	}
+	// Fallback applied after containment must remain degraded after release.
+	if _, err := ep.Contain(context.Background(), contain); err != nil {
+		t.Fatalf("Contain() = %v", err)
+	}
+	if _, err := ep.Fallback(context.Background(), fallback); err != nil {
+		t.Fatalf("Fallback() = %v", err)
+	}
+	health, err := ep.ReleaseContainment(context.Background(), release)
+	if err != nil {
+		t.Fatalf("ReleaseContainment() = %v", err)
+	}
+	if health.State != contract.LifecycleDegraded || health.Health.Status != contract.HealthDegraded {
+		t.Fatalf("ReleaseContainment() health = %+v, want fallback degraded", health)
+	}
+	if health.Reason == nil || !strings.Contains(*health.Reason, "fallback") {
+		t.Fatalf("ReleaseContainment() reason = %v, want fallback reason", health.Reason)
+	}
+	// Fallback applied before containment also survives release.
+	ep2, err := endpoint.New(opts)
+	if err != nil {
+		t.Fatalf("endpoint.New(2) = %v", err)
+	}
+	registerAndStart(t, ep2)
+	if _, err := ep2.Fallback(context.Background(), fallback); err != nil {
+		t.Fatalf("Fallback(2) = %v", err)
+	}
+	if _, err := ep2.Contain(context.Background(), contain); err != nil {
+		t.Fatalf("Contain(2) = %v", err)
+	}
+	health, err = ep2.ReleaseContainment(context.Background(), release)
+	if err != nil {
+		t.Fatalf("ReleaseContainment(2) = %v", err)
+	}
+	if health.State != contract.LifecycleDegraded {
+		t.Fatalf("ReleaseContainment(2) health = %+v, want fallback degraded", health)
 	}
 }
