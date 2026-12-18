@@ -16,7 +16,7 @@ The adaptor emits:
 
 - failure signals;
 - compromise signals;
-- rogue signals (label-only in v1 per Order-0 O0-03; `details.condition=rogue` on `compromise` remains accepted for compatibility; no distinct routing/containment/policy semantics yet);
+- rogue signals (Order-0 O0-03 decided label-only v1 type; **implementation pending `linkport-rogue-label`** — current contract/endpoint reject unknown `signal_type`, so `compromise` + `details.condition=rogue` remains the compatible path until the enum/validator update; no distinct routing/containment/policy semantics);
 - uncertainty signals;
 - conflicting-information signals associated with its agent.
 

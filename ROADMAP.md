@@ -36,6 +36,7 @@ These are tracked at the milestone where they must be resolved so they do not be
 
 | ID | Follow-up | Resolve by | Tracking |
 |---|---|---|---|
+| **Rogue label-only signal** | Implement O0-03 label-only `rogue` `contract.FailureSignal` type + endpoint validator/tests/docs (`linkport-rogue-label`) | **Before any rogue emission / Phase 2 Lookout integration** | Operator follow-up / [TASKS.md](TASKS.md) |
 | **GitHub settings** | Configure branch protection/required checks for `main` (required CI jobs: `format`, `vet`, `archtest`, `lint`, `test`, `build`, `docs`, `workflows`); enable Dependabot alerts/security updates, secret scanning, and read-only default token permissions; after first push update M0 gate evidence with commit SHA + CI run URL | **Before M1 implementation / after first push** | Operator action recorded in [evidence.md](docs/conformance/evidence.md) pending operator actions |
 
 

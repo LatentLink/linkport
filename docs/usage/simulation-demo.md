@@ -25,7 +25,7 @@ go run ./cmd/linkport-simulation-demo
 - Evaluator ground-truth separation via an evaluator-only sentinel that is not returned through agent-visible interaction.
 - Containment/fallback leaving the endpoint degraded.
 
-Rogue/compromise conditions are represented as a `compromise` signal with identifying `details` (for example `condition=rogue`); there is no dedicated `rogue` signal type.
+Rogue/compromise conditions are currently represented as a `compromise` signal with identifying `details` (for example `condition=rogue`). Order-0 O0-03 decided v1 adds a label-only `rogue` signal type (implementation pending `linkport-rogue-label`); until then `compromise` + details remains the compatible path and no distinct rogue semantics are claimed.
 
 ## Scope
 
