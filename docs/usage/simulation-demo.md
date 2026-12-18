@@ -9,6 +9,8 @@ tags: [linkport, simulation, guide]
 `cmd/linkport-simulation-demo` runs a finite deterministic local reference scenario over the mock backend, `adapters/driven/simulation.Environment`, and the endpoint in contract `simulation` mode.
 
 ```bash
+task demo:simulation
+# or directly:
 go run ./cmd/linkport-simulation-demo
 ```
 

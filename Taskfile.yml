@@ -53,6 +53,16 @@ tasks:
       - 'echo "goimports (pinned): {{.GOIMPORTS_VERSION}}"'
       - 'echo "actionlint (pinned): {{.ACTIONLINT_VERSION}}"'
 
+  run:conformance:
+    desc: "Run Linkport conformance CLI (pass flags after --, e.g. task run:conformance -- --profile core)"
+    cmds:
+      - go run ./cmd/linkport-conformance {{.CLI_ARGS}}
+
+  demo:simulation:
+    desc: Run the deterministic local simulation demo
+    cmds:
+      - go run ./cmd/linkport-simulation-demo
+
   archtest:
     desc: Run architecture dependency tests
     cmds:

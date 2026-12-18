@@ -240,6 +240,8 @@ task vuln         # govulncheck -test ./...
 task workflows    # actionlint
 task docs:links   # Markdown link/anchor/reference/path check + checker unit tests
 task check        # full local gate (includes archtest)
+task run:conformance   # Linkport conformance CLI (CLI_ARGS after --; pass --list-profiles for profiles)
+task demo:simulation   # deterministic local simulation demo
 task clean        # remove .bin and coverage artifacts
 ```
 

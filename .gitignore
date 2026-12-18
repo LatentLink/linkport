@@ -4,11 +4,14 @@ coverage.html
 *.prof
 *.test
 __pycache__/
-.vscode/
-.idea/
-.DS_Store
 go.work
 go.work.sum
 .env
 .env.*
 results.sarif
+
+# Editor / OS
+.vscode/
+.idea/
+.obsidian/
+.DS_Store

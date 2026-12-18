@@ -34,6 +34,11 @@ Requirements: Go 1.27.5+ (module floor `go 1.27.5`; fixes stdlib `GO-2026-7038`)
 
 ```bash
 # Run reference conformance and the local simulation demo
+task run:conformance -- --profile core
+task run:conformance -- --profile all
+task demo:simulation
+
+# Direct invocation
 go run ./cmd/linkport-conformance --profile core
 go run ./cmd/linkport-conformance --profile all
 go run ./cmd/linkport-simulation-demo

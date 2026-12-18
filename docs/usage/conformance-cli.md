@@ -13,6 +13,9 @@ It is **not** a network client and does not define a transport for external impl
 ## Usage
 
 ```bash
+# Taskfile shortcut (pass flags after --)
+task run:conformance -- --profile core
+
 # List available profile names
 go run ./cmd/linkport-conformance --list-profiles
 
