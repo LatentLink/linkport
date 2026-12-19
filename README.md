@@ -20,7 +20,7 @@ Conformance reports verify contract compliance only — they are not DICE progra
 
 ## Use with Convoy
 
-Convoy imports `github.com/LatentLink/linkport/contract`, `ports`, and `endpoint` and constructs one endpoint and binding per agent. Quay and external products integrate through public contract/port interfaces; Linkport core imports no external product or vendor transport code.
+Convoy imports `github.com/LatentLink/linkport/contract`, `ports`, and `endpoint` and constructs one endpoint and binding per agent. 2026-12-19 non-PASO audit remediation is complete; residual follow-up tasks (control auth/failure-signal typing, quarantine contract path, perf/fuzz) are queued in TASKS. Quay and external products integrate through public contract/port interfaces; Linkport core imports no external product or vendor transport code.
 
 ```bash
 go test -race ./...
