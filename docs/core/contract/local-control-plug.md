@@ -20,7 +20,7 @@ Source anchors:
 
 - Inputs: expectations/invariance properties, control targets, and mission constraints from coordination/control layers.
 - Outputs: guarantee contract, coherence/alignment/uncertainty observations, intervention/fallback status.
-- Intervention hooks are optional per profile and must declare availability.
+- Intervention hooks are optional per profile and must declare availability. `intervention` control messages require a configured `endpoint.Options.ControlActuator`; without one `SendControlMessage` refuses `intervention` with structured `CONTROL_ACTUATION_UNAVAILABLE` rather than accepting a record-only no-op. Queues are bounded and per-message bytes capped.
 - The contract does not implement the controller; it exposes the plug and state needed by control.
 
 ## Open points
