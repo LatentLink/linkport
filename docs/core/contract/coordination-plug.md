@@ -22,6 +22,8 @@ Source anchors:
 - Provide inputs/outputs for task, capability, shared plan/context, evidence, and coordination messages for one agent.
 - Keep the coordination algorithm outside the contract; the adaptor exposes the plug and mediates messages.
 - Preserve provenance/conflict metadata on evidence and context (see §09 basis-of-confidence evidence on consensus robustness to false information).
+- Bound coordination/control queues (`CoordinationQueueLimit`/`ControlQueueLimit`) and individual message size (`MaxMessageBytes`); refuse over-limit enqueues with structured errors (`COORDINATION_QUEUE_FULL`/`CONTROL_QUEUE_FULL`/`MESSAGE_TOO_LARGE`).
+- Deliver inbound inter-agent mediation through an optional `ports.InterAgentMessageSink` or explicitly refuse `INTER_AGENT_DELIVERY_UNAVAILABLE`; never report silent success.
 - Do not require a centralized broker, planner, or auctioneer inside the adaptor (`LP-CON-001`). The program's only-peer-to-peer interaction requirement also applies to the coordination component plugged in behind the plug (§08 slide 10); Q37/Q38 remain boilerplate-only/open.
 
 ## Requirements

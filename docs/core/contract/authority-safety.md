@@ -38,7 +38,7 @@ External authority/policy services may be unreachable (e.g., comms-denied submar
 - The adaptor records whether the decision came from a live authority response or a valid pre-authorized lease and audits the outcome.
 - It never silently executes an effectful action on unreachable/stale authority, and it re-validates lifecycle, mode, service registration, and safety-hook state immediately before effectful dispatch. The provider call itself occurs after the endpoint lock is released; providers remain responsible for idempotency/retry behavior.
 - Deregistration clears registered services, leases, and cached authorization state; service deregistration, substitution, or re-registration also clears leases bound to that service. Re-registration starts from a clean gate.
-- `Contain`, `Abort`, and `Override` degrade health and latch effectful **commands** blocked until the endpoint is re-registered. Cancellation remains available after abort/override/containment so an operator can stop in-flight operations; it is governed by lifecycle, mode, and audit checks rather than a policy/authority decision. Standard service read ports are agent-visible and refuse evaluator-only results.
+- `Contain`, `Abort`, and `Override` degrade health and latch effectful **commands** blocked until the endpoint is re-registered. `ReleaseContainment` clears reversible containment only and preserves Abort/Override safety latches (`SAFETY_LATCH_ACTIVE`). Cancellation remains available after abort/override/containment so an operator can stop in-flight operations; it is governed by lifecycle, mode, and audit checks rather than a policy/authority decision. Standard service read ports are agent-visible and refuse evaluator-only results.
 
 ## Modes and gates
 

@@ -42,7 +42,7 @@ The bridge owns no coordination algorithm, routing table, peer discovery, or tru
 
 ## Containment, egress, and composition obligations
 
-Linkport endpoint containment is unchanged and covers effectful service commands and live-mode transitions only (Order-0 O0-06). It does not gate `Interact`/`MediateInterAgentMessage`, memory I/O, or coordination enqueue/drain. Convoy's own drain/send loop checks Quay `Host.EgressAllowed` (needs a `SessionRef`; empty/unknown fails closed) or `ScopeEgressAllowed` (empty scope false) inside the `SendOutbound` allow callback (with the resolved peer ID for route exclusion) before every outbound send, fails closed, and drops queued/denied messages with audit because the Linkport queue is unbounded; it must not call `PumpOutbound`. Route exclusion around contained peers remains external policy.
+Linkport endpoint containment is unchanged and covers effectful service commands and live-mode transitions only (Order-0 O0-06). It does not gate `Interact`/`MediateInterAgentMessage`, memory I/O, or coordination enqueue/drain. Convoy's own drain/send loop checks Quay `Host.EgressAllowed` (needs a `SessionRef`; empty/unknown fails closed) or `ScopeEgressAllowed` (empty scope false) inside the `SendOutbound` allow callback (with the resolved peer ID for route exclusion) before every outbound send, fails closed, and drops queued/denied messages with audit because messages are pending/not delivered; it must not call `PumpOutbound`. Route exclusion around contained peers remains external policy.
 
 ## Single-peer scope rule
 

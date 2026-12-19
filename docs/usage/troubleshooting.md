@@ -35,12 +35,17 @@ Common failures when wiring or running Linkport, keyed by the structured error c
 | `CONSTRAINT_EVALUATION_ERROR` / `CONSTRAINT_EVALUATION_TIMEOUT` | Constraint evaluator failed or timed out | Fix evaluator availability/latency; the endpoint fails closed with no dispatch |
 | `MODE_MISMATCH` | Command/cancel mode differs from current endpoint mode | Read `SessionState` and use its current `Mode`, or transition modes first |
 | `EFFECTFUL_NOT_ALLOWED_IN_MODE` | Effectful command attempted in `shadow` mode | Advisory shadow mode does not execute effects; transition to an effectful-capable mode with authorization |
-| `EFFECTFUL_BLOCKED` | Endpoint is latched degraded after `Contain`, `Abort`, or `Override` | Cancel in-flight operations if needed, then `Deregister`, `Register`, and `Start`; re-register services and leases (deregistration clears them) |
+| `EFFECTFUL_BLOCKED` | Endpoint is latched degraded after `Contain`, `Abort`, or `Override` | Cancel in-flight operations if needed, then `Deregister`, `Register`, and `Start`; re-register services and leases (deregistration clears them). `ReleaseContainment` clears reversible containment only and preserves Abort/Override safety latches (`SAFETY_LATCH_ACTIVE`) |
 | `INVALID_MODE_TRANSITION` / `UNSUPPORTED_MODE` | `from_mode` does not match current mode; manifest does not support `to_mode`; or command/cancel mode is not declared by the service descriptor | Read session mode, manifest `SupportedModes`, and service descriptor `supported_modes`; supply `authorization_ref` for `live` transitions |
 | `COMMAND_DEADLINE_EXPIRED` | Command deadline is not in the future relative to endpoint clock | Use a future RFC 3339 deadline and consistent clock |
 | `LINK_DEGRADED` | Link state is degraded/offline and the descriptor is not offline-capable for that state | Restore link or use an offline-capable descriptor/link profile |
 | `RESOURCE_BUDGET_EXHAUSTED` | One or more resource budgets have `usage > budget` | Replenish resources or reduce demand; effectful dispatch is refused while over budget |
 | `TRUST_UNVERIFIED` | Descriptor requires identity and trust evidence is quarantined/invalid | Provide valid trust/identity evidence or resolve quarantine/revocation |
+| `COORDINATION_QUEUE_FULL` / `CONTROL_QUEUE_FULL` | Local plug queue reached `CoordinationQueueLimit`/`ControlQueueLimit` | Drain the queue or raise the configured bound; enqueue was refused |
+| `MESSAGE_TOO_LARGE` | Queued/inter-agent message exceeds `MaxMessageBytes` | Reduce payload size or raise the explicit configured limit |
+| `CONTROL_ACTUATION_UNAVAILABLE` | Control intervention requires a configured `ControlActuator` | Wire a real actuator or expect explicit fail-closed refusal (no record-only no-op) |
+| `SAFETY_LATCH_ACTIVE` | `ReleaseContainment` attempted while an Abort/Override safety latch is latched | Recover via `Deregister` → `Register` → `Start` (latch is not cleared by `ReleaseContainment`) |
+| `INTER_AGENT_DELIVERY_UNAVAILABLE` | Backend does not implement optional `ports.InterAgentMessageSink` | Use a backend with inter-agent delivery support or handle explicit refusal |
 
 ## P2P bridge
 
