@@ -1,9 +1,5 @@
 # Linkport
 
-<p align="center">
-  <img src="assets/images/linkport-banner.svg" alt="Linkport" width="100%">
-</p>
-
 <p align="center"><strong>Vendor-agnostic local adaptor contract, ports, endpoint, and conformance harness.</strong></p>
 
 Linkport is the contract boundary and in-process endpoint layer that Convoy composes for each agent over Quay runtimes and external LatentLink components. It defines the portable contract, provider ports, per-agent endpoint, P2P driving bridge, and an independent conformance harness.
