@@ -2,10 +2,12 @@ package mock
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"maps"
 	"slices"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -58,6 +60,7 @@ type Backend struct {
 
 var (
 	_ ports.AgentBackend             = (*Backend)(nil)
+	_ ports.InterAgentMessageSink    = (*Backend)(nil)
 	_ ports.CapabilityProber         = (*Backend)(nil)
 	_ ports.MemoryStore              = (*Backend)(nil)
 	_ ports.SimulationProvider       = (*Backend)(nil)
@@ -167,6 +170,14 @@ func (b *Backend) Events() []contract.EventEnvelope {
 }
 
 // Interact returns a deterministic echo response or the configured fault.
+// DeliverInterAgentMessage acknowledges delivery to the reference mock backend.
+func (b *Backend) DeliverInterAgentMessage(_ context.Context, message contract.InterAgentMessage) error {
+	if strings.TrimSpace(message.MessageID) == "" || strings.TrimSpace(message.FromAgentID) == "" || strings.TrimSpace(message.ToAgentID) == "" || strings.TrimSpace(message.Content) == "" {
+		return errors.New("mock: malformed inter-agent message")
+	}
+	return nil
+}
+
 func (b *Backend) Interact(_ context.Context, request contract.InteractionRequest) (contract.InteractionResult, error) {
 	b.mu.Lock()
 	b.requests = append(b.requests, request)

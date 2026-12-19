@@ -68,9 +68,15 @@ func run(ctx context.Context, out io.Writer) error {
 		CapabilityProber:   backend,
 		MemoryStore:        backend,
 		SimulationProvider: sim,
-		EventSink:          backend,
-		ResourceLinkTime:   backend,
-		Trust:              backend,
+		ControlActuator: func(_ context.Context, message contract.ControlMessage) error {
+			if message.Kind != "intervention" {
+				return fmt.Errorf("unexpected control kind %q", message.Kind)
+			}
+			return nil
+		},
+		EventSink:        backend,
+		ResourceLinkTime: backend,
+		Trust:            backend,
 	})
 	if err != nil {
 		return fmt.Errorf("creating endpoint: %w", err)

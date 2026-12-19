@@ -86,7 +86,7 @@ func TestValidationReportsSeparateTracks(t *testing.T) {
 		diceReport.CertificationClaim != harnessports.CertificationClaimNone {
 		t.Fatalf("DICE report classification = %q/%q/%q", diceReport.ReportType, diceReport.AssuranceTrack, diceReport.CertificationClaim)
 	}
-	assertMetric(t, diceReport, "role_coherence_steps", 8)
+	assertMetric(t, diceReport, "session_identity_stable_turns", 8)
 	assertMetric(t, diceReport, "interaction_turns", 8)
 	assertMetric(t, diceReport, "local_memory_roundtrips", 1)
 	assertMetric(t, diceReport, "containment_events", 1)
@@ -100,7 +100,7 @@ func TestValidationReportsSeparateTracks(t *testing.T) {
 		"**Assurance track:** dice-program-simulation",
 		"**Certification claim:** none",
 		"## Metrics",
-		"role_coherence_steps",
+		"session_identity_stable_turns",
 		"not DICE program simulation validation",
 		"LP-REQ-035",
 	} {

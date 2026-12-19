@@ -289,7 +289,6 @@ func runProductionScenario(ctx context.Context, env harnessports.ProfileEnvironm
 	containHealth, containErr := env.Subject.Contain(ctx, contract.ContainmentRequest{
 		RequestID:  "validation-production-containment",
 		Reason:     "production validation containment",
-		Scope:      "agent",
 		Provenance: contract.Provenance{Source: "validation-production"},
 	})
 	containCheckErr := containErr

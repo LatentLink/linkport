@@ -16,12 +16,12 @@
 
 | Metric | Value | Unit | Description |
 |---|---|---|---|
-| role_coherence_steps | 8 | steps | Interaction turns where output, telemetry, and per-turn session/role identity were preserved. |
+| session_identity_stable_turns | 8 | turns | Interaction turns where per-turn session/RoleIdentity stability was observed (local identity check, not a DICE role-coherence horizon claim). |
 | interaction_turns | 8 | turns | Long-horizon interaction turns completed in the controlled-emergence scenario. |
 | session_correlated_events | 8 | events | Telemetry events correlated to the session across interaction turns. |
 | local_memory_roundtrips | 1 | roundtrips | Local memory write/read roundtrips with provenance in the no-global-truth scenario. |
-| control_messages | 2 | messages | Expectation/intervention control messages sent with verified control-action telemetry. |
-| control_telemetry_events | 2 | events | Control-action telemetry events referencing the corresponding control message. |
+| control_messages | 1 | messages | Expectation control messages queued through the local-control plug with verified telemetry; intervention intent refusal is checked separately (no record-only actuation pass). |
+| control_telemetry_events | 1 | events | Control-action telemetry events referencing the corresponding control message. |
 | sparse_peer_messages | 1 | messages | Single-peer coordination messages kept local without global broadcast. |
 | failure_signals_emitted | 5 | signals | Failure, compromise, rogue (label-only), uncertainty, and conflict signals accepted and verified in telemetry. |
 | containment_events | 1 | events | Containment hook activations resulting in degraded health and audit evidence. |

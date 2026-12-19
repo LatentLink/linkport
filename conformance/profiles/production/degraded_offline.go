@@ -110,7 +110,6 @@ func (p Profile) runDegradedOffline(ctx context.Context, env harnessports.Profil
 	containHealth, containErr := env.Subject.Contain(ctx, contract.ContainmentRequest{
 		RequestID:  "production-containment",
 		Reason:     "production offline containment",
-		Scope:      "agent",
 		Provenance: contract.Provenance{Source: "production-operator"},
 	})
 	containCheckErr := containErr

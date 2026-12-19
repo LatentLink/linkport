@@ -192,6 +192,7 @@ func (e *Endpoint) safetyHook(ctx context.Context, kind, reason string) (contrac
 	}
 	e.health = health
 	e.effectfulBlocked = true
+	e.safetyLatched = true
 	e.operatorDegraded = true
 	provider := e.options.Containment
 	manifest := *e.manifest

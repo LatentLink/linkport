@@ -348,8 +348,11 @@ func TestAuditRecordedDespiteTelemetrySinkFailure(t *testing.T) {
 		Reason:     "quarantine",
 		Scope:      "agent",
 		Provenance: contract.Provenance{Source: "operator-ui"},
-	}); err == nil {
-		t.Fatal("Contain() with failing sink returned nil error")
+	}); err != nil {
+		t.Fatalf("Contain(sink down) = %v, want best-effort success", err)
+	}
+	if ep.EventSinkFailures() == 0 {
+		t.Fatal("EventSinkFailures() = 0, want counted sink failure")
 	}
 	auditEvents, err := ep.AuditEvents(ctx)
 	if err != nil {

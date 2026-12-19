@@ -20,6 +20,12 @@ import (
 // typed audit events retained by an endpoint for replay/evidence inspection.
 const DefaultRetentionLimit = 1024
 
+// DefaultQueueLimit bounds local coordination/control queues unless configured.
+const DefaultQueueLimit = 1024
+
+// DefaultMaxMessageBytes bounds one coordination/control/inter-agent message.
+const DefaultMaxMessageBytes = 1 << 20
+
 // Options configures the core Endpoint and its southbound driven ports.
 type Options struct {
 	RequiredContractVersion string
@@ -39,6 +45,16 @@ type Options struct {
 	// RetentionLimit bounds retained telemetry and typed audit events; values
 	// <= 0 use DefaultRetentionLimit.
 	RetentionLimit int
+	// CoordinationQueueLimit/ControlQueueLimit bound local plug queues; <= 0
+	// use DefaultQueueLimit.
+	CoordinationQueueLimit int
+	ControlQueueLimit      int
+	// MaxMessageBytes bounds one queued/inter-agent message; <= 0 uses
+	// DefaultMaxMessageBytes.
+	MaxMessageBytes int
+	// ControlActuator optionally executes local-control interventions; when nil
+	// the endpoint explicitly refuses intervention control messages.
+	ControlActuator func(context.Context, contract.ControlMessage) error
 }
 
 // Endpoint is the core Linkport endpoint runtime. It is safe for concurrent
@@ -48,6 +64,9 @@ type Endpoint struct {
 	options                 Options
 	requiredContractVersion string
 	retentionLimit          int
+	coordinationLimit       int
+	controlLimit            int
+	maxMessageBytes         int
 	now                     func() time.Time
 
 	manifest          *contract.CapabilityManifest
@@ -60,18 +79,22 @@ type Endpoint struct {
 	services          map[string]serviceEntry
 	authorityLeases   map[string]contract.AuthorizationDecision
 	effectfulBlocked  bool
+	safetyLatched     bool
 	degradedSources   map[string]string
 	operatorDegraded  bool
 	fallbackDegraded  bool
 	fallbackReason    string
+	eventsEvicted     uint64
+	auditEvicted      uint64
 	timebaseID        string
 	timebaseResolved  bool
 
-	eventSeq   atomic.Uint64
-	auditSeq   atomic.Uint64
-	errorSeq   atomic.Uint64
-	authSeq    atomic.Uint64
-	serviceSeq atomic.Uint64
+	eventSeq          atomic.Uint64
+	auditSeq          atomic.Uint64
+	errorSeq          atomic.Uint64
+	authSeq           atomic.Uint64
+	serviceSeq        atomic.Uint64
+	eventSinkFailures atomic.Uint64
 }
 
 var (
@@ -108,10 +131,25 @@ func New(options Options) (*Endpoint, error) {
 	if retentionLimit <= 0 {
 		retentionLimit = DefaultRetentionLimit
 	}
+	coordinationLimit := options.CoordinationQueueLimit
+	if coordinationLimit <= 0 {
+		coordinationLimit = DefaultQueueLimit
+	}
+	controlLimit := options.ControlQueueLimit
+	if controlLimit <= 0 {
+		controlLimit = DefaultQueueLimit
+	}
+	maxMessageBytes := options.MaxMessageBytes
+	if maxMessageBytes <= 0 {
+		maxMessageBytes = DefaultMaxMessageBytes
+	}
 	return &Endpoint{
 		options:                 options,
 		requiredContractVersion: required,
 		retentionLimit:          retentionLimit,
+		coordinationLimit:       coordinationLimit,
+		controlLimit:            controlLimit,
+		maxMessageBytes:         maxMessageBytes,
 		now:                     func() time.Time { return now().UTC() },
 		services:                make(map[string]serviceEntry),
 		authorityLeases:         make(map[string]contract.AuthorizationDecision),
@@ -203,6 +241,7 @@ func (e *Endpoint) clearRegistrationStateLocked() {
 	e.services = make(map[string]serviceEntry)
 	e.authorityLeases = make(map[string]contract.AuthorizationDecision)
 	e.effectfulBlocked = false
+	e.safetyLatched = false
 	e.resetOperationalTrackingLocked()
 	e.timebaseID = contract.DefaultTimebaseID
 	e.timebaseResolved = false
@@ -229,14 +268,44 @@ func (e *Endpoint) appendAuditLocked(audit contract.AuditEvent) {
 
 func (e *Endpoint) trimEventLogLocked() {
 	if limit := e.retentionLimit; limit > 0 && len(e.events) > limit {
+		dropped := len(e.events) - limit
+		if dropped > 0 {
+			e.eventsEvicted += uint64(dropped)
+		}
 		e.events = slices.Clone(e.events[len(e.events)-limit:])
 	}
 }
 
 func (e *Endpoint) trimAuditLogLocked() {
 	if limit := e.retentionLimit; limit > 0 && len(e.auditEvents) > limit {
+		dropped := len(e.auditEvents) - limit
+		if dropped > 0 {
+			e.auditEvicted += uint64(dropped)
+		}
 		e.auditEvents = slices.Clone(e.auditEvents[len(e.auditEvents)-limit:])
 	}
+}
+
+// EventsEvicted reports how many retained telemetry events were dropped by the
+// retention bound.
+func (e *Endpoint) EventsEvicted() uint64 {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.eventsEvicted
+}
+
+// AuditEvicted reports how many retained typed audit events were dropped by the
+// retention bound.
+func (e *Endpoint) AuditEvicted() uint64 {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.auditEvicted
+}
+
+// EventSinkFailures reports best-effort telemetry export failures counted
+// after state mutations.
+func (e *Endpoint) EventSinkFailures() uint64 {
+	return e.eventSinkFailures.Load()
 }
 
 func (e *Endpoint) buildEventLocked(eventType, severity string, payload map[string]any) contract.EventEnvelope {
@@ -316,7 +385,9 @@ func (e *Endpoint) dispatchEvent(ctx context.Context, event contract.EventEnvelo
 		return nil
 	}
 	if err := sink.Emit(ctx, event); err != nil {
-		return e.mapBackendError("telemetry", "TELEMETRY_SINK_ERROR", err)
+		// Telemetry/export is best-effort after state mutation; count drops so
+		// sink outages cannot fail agent operations or cause retry duplicates.
+		e.eventSinkFailures.Add(1)
 	}
 	return nil
 }

@@ -453,12 +453,16 @@ func TestSendOutboundRoutesAllowedLocalMessage(t *testing.T) {
 	transport := &fakeTransport{}
 	bridge := newTestBridge(t, coordination, interaction, transport)
 	outbound := coordinationMessage("adaptor-local", "peer://peer-b")
+	outbound.Payload["nested"] = map[string]any{"list": []any{"original"}}
 	allowedCalls := 0
 	var gatePeer string
 	result, err := bridge.SendOutbound(t.Context(), outbound, func(message contract.CoordinationMessage, peerID string) bool {
 		allowedCalls++
 		gatePeer = peerID
 		message.Payload["task"] = "mutated by gate"
+		if nested, ok := message.Payload["nested"].(map[string]any); ok {
+			nested["list"] = []any{"mutated"}
+		}
 		return message.MessageID == outbound.MessageID
 	})
 	if err != nil {
@@ -480,6 +484,9 @@ func TestSendOutboundRoutesAllowedLocalMessage(t *testing.T) {
 	}
 	if decoded.Payload["task"] != "demo" {
 		t.Fatalf("gate mutation leaked into sent payload: %+v", decoded.Payload)
+	}
+	if nested, ok := decoded.Payload["nested"].(map[string]any); !ok || len(nested["list"].([]any)) != 1 || nested["list"].([]any)[0] != "original" {
+		t.Fatalf("nested gate mutation leaked into sent payload: %+v", decoded.Payload)
 	}
 	if len(coordination.queued()) != 0 {
 		t.Fatalf("SendOutbound requeued local message: %+v", coordination.queued())
@@ -660,6 +667,28 @@ func TestSendOutboundEnforcesBridgeRules(t *testing.T) {
 		}
 		if called || result != (p2p.OutboundResult{}) || len(transport.sentFrames()) != 0 || len(coordination.queued()) != 0 {
 			t.Fatalf("broadcast message reached gate/send/requeue")
+		}
+	})
+	t.Run("unsafe peer id charset refused", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge, err := p2p.New(p2p.Config{
+			Coordination: coordination, Interaction: interaction, Transport: transport,
+			Codec: p2p.JSONCodec{}, LocalAdaptorID: "adaptor-local",
+			PeerResolver: func(contract.CoordinationMessage) (string, error) { return "peer?bad/id", nil },
+		})
+		if err != nil {
+			t.Fatalf("p2p.New() error = %v", err)
+		}
+		_, err = bridge.SendOutbound(t.Context(), coordinationMessage("adaptor-local", "anything"), func(contract.CoordinationMessage, string) bool { return true })
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "INVALID_PEER_SCOPE" {
+			t.Fatalf("error = %v, want INVALID_PEER_SCOPE", err)
+		}
+		if len(transport.sentFrames()) != 0 {
+			t.Fatalf("unsafe peer id was sent: %+v", transport.sentFrames())
 		}
 	})
 	t.Run("transport send failure returns structured error without requeue", func(t *testing.T) {

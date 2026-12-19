@@ -75,15 +75,32 @@ func TestEndpointContainmentPropagationAndRelease(t *testing.T) {
 		t.Fatalf("propagation failure audit missing: %+v", audits)
 	}
 
-	// Release propagates, clears effectful latch, preserves registration/services.
+	// Abort/Override installs a safety latch that ReleaseContainment must not
+	// clear without explicit re-registration/authorization.
 	provider.err = nil
 	releaseReq := contract.ContainmentRequest{
 		RequestID: "release-p1", Reason: "operator release", Scope: "agent-scope",
 		Provenance: contract.Provenance{Source: "controller"},
 	}
-	released, err := ep.ReleaseContainment(context.Background(), releaseReq)
+	if _, err := ep.ReleaseContainment(context.Background(), releaseReq); err == nil || !strings.Contains(err.Error(), "SAFETY_LATCH_ACTIVE") {
+		t.Fatalf("ReleaseContainment(after abort) = %v, want SAFETY_LATCH_ACTIVE", err)
+	}
+	if len(provider.releases) != 0 {
+		t.Fatalf("provider releases after abort latch = %+v", provider.releases)
+	}
+	// Containment-only release still propagates and clears effectful latch.
+	releaseEp, err := endpoint.New(opts)
+	if err != nil {
+		t.Fatalf("endpoint.New(release) = %v", err)
+	}
+	registerAndStart(t, releaseEp)
+	provider.err = nil
+	if _, err := releaseEp.Contain(context.Background(), request); err != nil {
+		t.Fatalf("Contain(release) = %v", err)
+	}
+	released, err := releaseEp.ReleaseContainment(context.Background(), releaseReq)
 	if err != nil || released.State != contract.LifecycleRunning {
-		t.Fatalf("ReleaseContainment() = %+v, %v", released, err)
+		t.Fatalf("ReleaseContainment(containment) = %+v, %v", released, err)
 	}
 	if len(provider.releases) != 1 || provider.releases[0].RequestID != "release-p1" {
 		t.Fatalf("provider releases = %+v", provider.releases)

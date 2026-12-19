@@ -92,8 +92,9 @@ type Adapter struct {
 }
 
 var (
-	_ ports.AgentBackend     = (*Adapter)(nil)
-	_ ports.CapabilityProber = (*Adapter)(nil)
+	_ ports.AgentBackend          = (*Adapter)(nil)
+	_ ports.InterAgentMessageSink = (*Adapter)(nil)
+	_ ports.CapabilityProber      = (*Adapter)(nil)
 )
 
 // New constructs an open/deep adapter. A minimal generation Engine is
@@ -173,6 +174,15 @@ func (a *Adapter) Interact(ctx context.Context, request contract.InteractionRequ
 		Output:     output,
 		Provenance: contract.Provenance{Source: a.source, Version: a.version},
 	}, nil
+}
+
+// DeliverInterAgentMessage accepts a validated mediated inter-agent message at
+// the adapter boundary (LP-REQ-004). It does not expose model internals.
+func (a *Adapter) DeliverInterAgentMessage(_ context.Context, message contract.InterAgentMessage) error {
+	if strings.TrimSpace(message.MessageID) == "" || strings.TrimSpace(message.FromAgentID) == "" || strings.TrimSpace(message.ToAgentID) == "" || strings.TrimSpace(message.Content) == "" {
+		return errors.New("opendeep: malformed inter-agent message")
+	}
+	return nil
 }
 
 // ProbeCapability reports availability for agent interaction, deep hooks, and

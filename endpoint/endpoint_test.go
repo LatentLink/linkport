@@ -38,6 +38,16 @@ func (b *stubAgentBackend) Interact(_ context.Context, request contract.Interact
 	return contract.InteractionResult{Output: "echo: " + request.Input}, nil
 }
 
+func (b *stubAgentBackend) DeliverInterAgentMessage(_ context.Context, message contract.InterAgentMessage) error {
+	if b.err != nil {
+		return b.err
+	}
+	if message.MessageID == "" || message.Content == "" {
+		return errors.New("malformed inter-agent message")
+	}
+	return nil
+}
+
 type stubProber struct {
 	result contract.CapabilityProbeResult
 	err    error
@@ -752,7 +762,7 @@ func TestProbeCapability(t *testing.T) {
 	requireCode(t, err, "CAPABILITY_PROBE_UNAVAILABLE")
 }
 
-func TestTelemetrySinkErrorIsStructured(t *testing.T) {
+func TestTelemetrySinkFailureIsBestEffortCounted(t *testing.T) {
 	ctx := context.Background()
 	deps := newTestDeps()
 	ep := newTestEndpoint(t, deps)
@@ -763,19 +773,24 @@ func TestTelemetrySinkErrorIsStructured(t *testing.T) {
 		t.Fatalf("Start() error = %v", err)
 	}
 	deps.sink.err = errors.New("sink down")
-	err := ep.EmitFailureSignal(ctx, contract.FailureSignal{
+	if err := ep.EmitFailureSignal(ctx, contract.FailureSignal{
 		SignalID:   "sig-001",
 		SignalType: contract.SignalTypeFailure,
 		Message:    "failure",
-	})
-	requireCode(t, err, "TELEMETRY_SINK_ERROR")
-
-	// A failed registration does not leave partial state behind.
+	}); err != nil {
+		t.Fatalf("EmitFailureSignal(sink down) = %v, want best-effort success", err)
+	}
+	if ep.EventSinkFailures() == 0 {
+		t.Fatal("EventSinkFailures() = 0, want counted failure")
+	}
+	// A registration with failing sink still succeeds; export is best-effort.
 	rollbackDeps := newTestDeps()
 	rollbackDeps.sink.err = errors.New("sink down")
 	rollback := newTestEndpoint(t, rollbackDeps)
-	_, err = rollback.Register(ctx, testManifest())
-	requireCode(t, err, "TELEMETRY_SINK_ERROR")
-	_, err = rollback.Health(ctx)
-	requireCode(t, err, "NOT_REGISTERED")
+	if _, err := rollback.Register(ctx, testManifest()); err != nil {
+		t.Fatalf("Register(sink down) = %v, want best-effort success", err)
+	}
+	if _, err := rollback.Health(ctx); err != nil {
+		t.Fatalf("Health() after best-effort register = %v", err)
+	}
 }

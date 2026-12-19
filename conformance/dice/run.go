@@ -46,10 +46,10 @@ type runMetrics struct {
 func (m *runMetrics) list() []harnessports.Metric {
 	return []harnessports.Metric{
 		{
-			Name:        "role_coherence_steps",
+			Name:        "session_identity_stable_turns",
 			Value:       float64(m.roleCoherenceSteps),
-			Unit:        "steps",
-			Description: "Interaction turns where output, telemetry, and per-turn session/role identity were preserved.",
+			Unit:        "turns",
+			Description: "Interaction turns where per-turn session/RoleIdentity stability was observed (local identity check, not a DICE role-coherence horizon claim).",
 		},
 		{
 			Name:        "interaction_turns",
@@ -73,7 +73,7 @@ func (m *runMetrics) list() []harnessports.Metric {
 			Name:        "control_messages",
 			Value:       float64(m.controlMessages),
 			Unit:        "messages",
-			Description: "Expectation/intervention control messages sent with verified control-action telemetry.",
+			Description: "Expectation control messages queued through the local-control plug with verified telemetry; intervention intent refusal is checked separately (no record-only actuation pass).",
 		},
 		{
 			Name:        "control_telemetry_events",
@@ -418,12 +418,6 @@ func controlledEmergenceTelemetry(ctx context.Context, env harnessports.ProfileE
 			Payload:    map[string]any{"invariant": "role_coherence"},
 			Provenance: contract.Provenance{Source: source, Version: "1.0.0"},
 		},
-		{
-			MessageID:  scenario + "-control-intervention",
-			Kind:       "intervention",
-			Payload:    map[string]any{"target": "mission_alignment"},
-			Provenance: contract.Provenance{Source: source, Version: "1.0.0"},
-		},
 	}
 	for _, message := range controlMessages {
 		beforeControl, err := env.Subject.Events(ctx)
@@ -450,6 +444,18 @@ func controlledEmergenceTelemetry(ctx context.Context, env harnessports.ProfileE
 		metrics.controlMessages++
 		metrics.controlTelemetryEvents++
 	}
+	intervention := contract.ControlMessage{
+		MessageID:  scenario + "-control-intervention",
+		Kind:       "intervention",
+		Payload:    map[string]any{"target": "mission_alignment"},
+		Provenance: contract.Provenance{Source: source, Version: "1.0.0"},
+	}
+	if err := env.Subject.SendControlMessage(ctx, intervention); err == nil {
+		return fmt.Errorf("control intervention accepted without verifiable actuation (record-only no-op)")
+	} else if structuredError(env, err) != nil {
+		return fmt.Errorf("control intervention refusal must be structured: %w", err)
+	}
+
 	receivedControls, err := env.Subject.ReceiveControlMessages(ctx)
 	if err != nil {
 		return fmt.Errorf("receive control messages: %w", err)
@@ -643,7 +649,6 @@ func failureSignalsAndContainment(ctx context.Context, env harnessports.ProfileE
 	health, err := env.Subject.Contain(ctx, contract.ContainmentRequest{
 		RequestID:  scenario + "-containment",
 		Reason:     scenario + " containment hook check",
-		Scope:      "agent",
 		Provenance: contract.Provenance{Source: source},
 	})
 	if err != nil {

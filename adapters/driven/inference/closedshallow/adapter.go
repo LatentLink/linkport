@@ -64,8 +64,9 @@ type Adapter struct {
 }
 
 var (
-	_ ports.AgentBackend     = (*Adapter)(nil)
-	_ ports.CapabilityProber = (*Adapter)(nil)
+	_ ports.AgentBackend          = (*Adapter)(nil)
+	_ ports.InterAgentMessageSink = (*Adapter)(nil)
+	_ ports.CapabilityProber      = (*Adapter)(nil)
 )
 
 // New constructs a closed/shallow adapter. An AgentAPI is required.
@@ -124,6 +125,15 @@ func (a *Adapter) Interact(ctx context.Context, request contract.InteractionRequ
 		Output:     output,
 		Provenance: contract.Provenance{Source: a.source, Version: a.version},
 	}, nil
+}
+
+// DeliverInterAgentMessage accepts a validated mediated inter-agent message at
+// the adapter boundary (LP-REQ-004). It does not expose model internals.
+func (a *Adapter) DeliverInterAgentMessage(_ context.Context, message contract.InterAgentMessage) error {
+	if strings.TrimSpace(message.MessageID) == "" || strings.TrimSpace(message.FromAgentID) == "" || strings.TrimSpace(message.ToAgentID) == "" || strings.TrimSpace(message.Content) == "" {
+		return errors.New("closedshallow: malformed inter-agent message")
+	}
+	return nil
 }
 
 // ProbeCapability reports agent interaction and fallback capabilities. Deep

@@ -2,7 +2,10 @@ package endpoint
 
 import (
 	"context"
+	"fmt"
 	"strings"
+
+	json "encoding/json/v2"
 
 	"github.com/LatentLink/linkport/contract"
 )
@@ -21,10 +24,17 @@ func (e *Endpoint) SendCoordinationMessage(ctx context.Context, message contract
 		)
 	}
 
+	if err := e.checkMessageSize("coordination", message); err != nil {
+		return err
+	}
 	e.mu.Lock()
 	if err := e.requireActiveLocked(); err != nil {
 		e.mu.Unlock()
 		return err
+	}
+	if len(e.coordinationQueue) >= e.coordinationLimit {
+		e.mu.Unlock()
+		return e.newError(contract.ErrorCategoryDegraded, "COORDINATION_QUEUE_FULL", "coordination queue limit reached", "coordination", false, nil)
 	}
 	e.coordinationQueue = append(e.coordinationQueue, cloneCoordinationMessage(message))
 	event := e.appendEventLocked("coordination_message", "info", map[string]any{
@@ -62,18 +72,46 @@ func (e *Endpoint) SendControlMessage(ctx context.Context, message contract.Cont
 	if strings.TrimSpace(message.Kind) == "" {
 		return e.malformed("kind must not be empty", "local_control")
 	}
-
+	if err := e.checkMessageSize("local_control", message); err != nil {
+		return err
+	}
+	actuator := e.options.ControlActuator
+	if message.Kind == "intervention" && actuator == nil {
+		return e.newError(contract.ErrorCategoryNotSupported, "CONTROL_ACTUATION_UNAVAILABLE", "intervention control requires a configured local control actuator", "local_control", false, nil)
+	}
 	e.mu.Lock()
 	if err := e.requireActiveLocked(); err != nil {
 		e.mu.Unlock()
 		return err
 	}
+	if len(e.controlQueue) >= e.controlLimit {
+		e.mu.Unlock()
+		return e.newError(contract.ErrorCategoryDegraded, "CONTROL_QUEUE_FULL", "control queue limit reached", "local_control", false, nil)
+	}
 	manifest := *e.manifest
 	enrichProvenance(&message.Provenance, manifest)
+	e.mu.Unlock()
+	actuated := false
+	if actuator != nil && message.Kind == "intervention" {
+		if err := actuator(ctx, cloneControlMessage(message)); err != nil {
+			return e.mapBackendError("local_control", "CONTROL_ACTUATION_ERROR", err)
+		}
+		actuated = true
+	}
+	e.mu.Lock()
+	if err := e.requireActiveLocked(); err != nil {
+		e.mu.Unlock()
+		return err
+	}
+	if len(e.controlQueue) >= e.controlLimit {
+		e.mu.Unlock()
+		return e.newError(contract.ErrorCategoryDegraded, "CONTROL_QUEUE_FULL", "control queue limit reached", "local_control", false, nil)
+	}
 	e.controlQueue = append(e.controlQueue, cloneControlMessage(message))
 	event := e.appendEventLocked("control_message", "info", map[string]any{
 		"message_id": message.MessageID,
 		"kind":       message.Kind,
+		"actuated":   actuated,
 	})
 	e.mu.Unlock()
 	return e.dispatchEvent(ctx, event)
@@ -95,4 +133,15 @@ func (e *Endpoint) ReceiveControlMessages(_ context.Context) ([]contract.Control
 	}
 	e.mu.Unlock()
 	return out, nil
+}
+
+func (e *Endpoint) checkMessageSize(capability string, value any) error {
+	data, err := json.Marshal(value, json.Deterministic(true))
+	if err != nil {
+		return e.newError(contract.ErrorCategoryMalformedInput, "MALFORMED_INPUT", "message could not be encoded", capability, false, err)
+	}
+	if len(data) > e.maxMessageBytes {
+		return e.newError(contract.ErrorCategoryMalformedInput, "MESSAGE_TOO_LARGE", fmt.Sprintf("message exceeds max_message_bytes %d", e.maxMessageBytes), capability, false, nil)
+	}
+	return nil
 }

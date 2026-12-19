@@ -82,7 +82,7 @@ func TestRenderValidationReport(t *testing.T) {
 				GeneratedAt:        generated,
 				Passed:             true,
 				Results:            []harnessports.CheckResult{{Requirement: "LP-REQ-035", Profile: "validation-scenario", Check: "dice_check", Passed: true}},
-				Metrics:            []harnessports.Metric{{Name: "role_coherence_steps", Value: 8, Unit: "steps", Description: "preserved role steps"}},
+				Metrics:            []harnessports.Metric{{Name: "session_identity_stable_turns", Value: 8, Unit: "steps", Description: "preserved role steps"}},
 			}
 			data, err := report.JSON(r)
 			if err != nil {
@@ -95,7 +95,7 @@ func TestRenderValidationReport(t *testing.T) {
 				`"certification_claim": "none"`,
 				`"disclaimer":`,
 				`"metrics":`,
-				`"name": "role_coherence_steps"`,
+				`"name": "session_identity_stable_turns"`,
 				`"value": 8`,
 			} {
 				if !strings.Contains(jsonText, want) {
@@ -108,7 +108,7 @@ func TestRenderValidationReport(t *testing.T) {
 				"**Report type:** validation",
 				"**Assurance track:** " + tc.track,
 				"## Metrics",
-				"role_coherence_steps",
+				"session_identity_stable_turns",
 				"preserved role steps",
 				tc.wantDisclaimer,
 			} {

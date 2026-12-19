@@ -11,6 +11,14 @@ type AgentBackend interface {
 	Interact(ctx context.Context, request contract.InteractionRequest) (contract.InteractionResult, error)
 }
 
+// InterAgentMessageSink is an optional southbound capability for delivering
+// mediated inter-agent messages to the local agent backend. Endpoints refuse
+// mediation explicitly when the configured backend does not implement it
+// instead of silently recording a dropped message.
+type InterAgentMessageSink interface {
+	DeliverInterAgentMessage(ctx context.Context, message contract.InterAgentMessage) error
+}
+
 // CapabilityProber is the southbound provider port for runtime capability
 // probes.
 type CapabilityProber interface {

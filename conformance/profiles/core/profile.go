@@ -697,7 +697,6 @@ func (p Profile) Run(ctx context.Context, env harnessports.ProfileEnvironment) [
 	health, err = env.Subject.Contain(ctx, contract.ContainmentRequest{
 		RequestID:  "conformance-contain-001",
 		Reason:     "conformance containment",
-		Scope:      "agent",
 		Provenance: contract.Provenance{Source: "conformance-harness"},
 	})
 	add("LP-REQ-009", "containment", lifecycleStateError(health, err, contract.LifecycleDegraded))

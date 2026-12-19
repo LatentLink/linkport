@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/LatentLink/linkport/contract"
+	"github.com/LatentLink/linkport/ports"
 )
 
 // Interact sends input/context to the wrapped agent through the southbound
@@ -32,6 +33,9 @@ func (e *Endpoint) Interact(ctx context.Context, request contract.InteractionReq
 	backend := e.options.AgentBackend
 	e.mu.Unlock()
 
+	if len(request.Input) > e.maxMessageBytes {
+		return contract.InteractionResult{}, e.newError(contract.ErrorCategoryMalformedInput, "MESSAGE_TOO_LARGE", "interaction input exceeds max_message_bytes", "agent_interaction", false, nil)
+	}
 	if request.SessionID == "" {
 		request.SessionID = sessionID
 	}
@@ -77,20 +81,32 @@ func (e *Endpoint) MediateInterAgentMessage(ctx context.Context, message contrac
 		return e.malformed("content must not be empty", "agent_interaction")
 	}
 
+	if len(message.Content) > e.maxMessageBytes {
+		return e.malformed("inter-agent content exceeds max_message_bytes", "agent_interaction")
+	}
 	e.mu.Lock()
 	if err := e.requireActiveLocked(); err != nil {
 		e.mu.Unlock()
 		return err
 	}
 	manifest := *e.manifest
+	backend := e.options.AgentBackend
 	e.mu.Unlock()
-
+	sink, ok := backend.(ports.InterAgentMessageSink)
+	if !ok || isNilInterface(sink) {
+		return e.newError(contract.ErrorCategoryNotSupported, "INTER_AGENT_DELIVERY_UNAVAILABLE", "agent backend does not support inter-agent message delivery", "agent_interaction", false, nil)
+	}
 	enrichProvenance(&message.Provenance, manifest)
+	if err := sink.DeliverInterAgentMessage(ctx, message); err != nil {
+		ce := e.mapBackendError("agent_interaction", "INTER_AGENT_DELIVERY_ERROR", err)
+		return e.recordFailure(ctx, "agent_interaction", ce, nil)
+	}
 	return e.recordEvent(ctx, "inter_agent_message", "info", map[string]any{
 		"message_id":     message.MessageID,
 		"from_agent_id":  message.FromAgentID,
 		"to_agent_id":    message.ToAgentID,
 		"content_length": len(message.Content),
+		"delivered":      true,
 	})
 }
 

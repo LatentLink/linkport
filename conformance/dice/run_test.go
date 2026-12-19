@@ -87,11 +87,11 @@ func TestRunDICEPositiveAndNegative(t *testing.T) {
 	if len(result.Checks) == 0 {
 		t.Fatal("DICE run returned no checks")
 	}
-	assertMetric(t, result.Metrics, "role_coherence_steps", 4)
+	assertMetric(t, result.Metrics, "session_identity_stable_turns", 4)
 	assertMetric(t, result.Metrics, "interaction_turns", 4)
 	assertMetric(t, result.Metrics, "local_memory_roundtrips", 1)
-	assertMetric(t, result.Metrics, "control_messages", 2)
-	assertMetric(t, result.Metrics, "control_telemetry_events", 2)
+	assertMetric(t, result.Metrics, "control_messages", 1)
+	assertMetric(t, result.Metrics, "control_telemetry_events", 1)
 	assertMetric(t, result.Metrics, "sparse_peer_messages", 1)
 	assertMetric(t, result.Metrics, "failure_signals_emitted", 5)
 	assertMetric(t, result.Metrics, "containment_events", 1)

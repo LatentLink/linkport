@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"maps"
 	"reflect"
 	"strings"
 	"sync/atomic"
@@ -282,8 +281,7 @@ func (b *Bridge) SendOutbound(ctx context.Context, message contract.Coordination
 	if err != nil {
 		return OutboundResult{}, err
 	}
-	gateMessage := message
-	gateMessage.Payload = maps.Clone(message.Payload)
+	gateMessage := cloneCoordinationMessageDeep(message)
 	if !allow(gateMessage, peerID) {
 		return OutboundResult{Outcome: OutboundEgressDenied, PeerID: peerID}, nil
 	}
@@ -354,10 +352,49 @@ func (b *Bridge) validateResolvedPeerID(peerID string) (string, error) {
 
 func validatePeerID(peerID string) (string, error) {
 	trimmed := strings.TrimSpace(peerID)
-	if trimmed == "" || strings.ContainsAny(trimmed, " \t\r\n,*") {
+	if trimmed == "" || trimmed != peerID {
 		return "", errors.New("peer ID must identify exactly one non-empty peer")
 	}
+	for _, r := range trimmed {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '-' || r == '_' || r == '.' || r == ':' || r == '@' {
+			continue
+		}
+		return "", errors.New("peer ID contains unsupported characters")
+	}
 	return trimmed, nil
+}
+
+func cloneCoordinationMessageDeep(message contract.CoordinationMessage) contract.CoordinationMessage {
+	message.Payload = cloneAnyMapDeep(message.Payload)
+	return message
+}
+
+func cloneAnyMapDeep(value map[string]any) map[string]any {
+	if value == nil {
+		return nil
+	}
+	out := make(map[string]any, len(value))
+	for key, item := range value {
+		out[key] = cloneAnyDeep(item)
+	}
+	return out
+}
+
+func cloneAnyDeep(value any) any {
+	switch typed := value.(type) {
+	case map[string]any:
+		return cloneAnyMapDeep(typed)
+	case []any:
+		out := make([]any, len(typed))
+		for i, item := range typed {
+			out[i] = cloneAnyDeep(item)
+		}
+		return out
+	case []string:
+		return append([]string(nil), typed...)
+	default:
+		return value
+	}
 }
 
 func (b *Bridge) requeue(ctx context.Context, message contract.CoordinationMessage) []error {

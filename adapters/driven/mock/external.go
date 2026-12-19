@@ -22,12 +22,27 @@ type ExternalAgentBackend struct {
 	agent ExternalAgent
 }
 
-var _ ports.AgentBackend = (*ExternalAgentBackend)(nil)
+var (
+	_ ports.AgentBackend          = (*ExternalAgentBackend)(nil)
+	_ ports.InterAgentMessageSink = (*ExternalAgentBackend)(nil)
+)
 
 // WrapExternalAgent adapts an externally provided agent through only its
 // exposed Respond interface.
 func WrapExternalAgent(agent ExternalAgent) *ExternalAgentBackend {
 	return &ExternalAgentBackend{agent: agent}
+}
+
+// DeliverInterAgentMessage accepts a validated mediated message at the wrapped
+// external-agent boundary without requiring internals.
+func (b *ExternalAgentBackend) DeliverInterAgentMessage(_ context.Context, message contract.InterAgentMessage) error {
+	if b.agent == nil {
+		return errors.New("mock: external agent is nil")
+	}
+	if message.MessageID == "" || message.FromAgentID == "" || message.ToAgentID == "" || message.Content == "" {
+		return errors.New("mock: malformed inter-agent message")
+	}
+	return nil
 }
 
 // Interact forwards the interaction input to the wrapped external agent and

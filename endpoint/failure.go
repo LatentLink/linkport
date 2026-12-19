@@ -163,6 +163,10 @@ func (e *Endpoint) ReleaseContainment(ctx context.Context, request contract.Cont
 		e.mu.Unlock()
 		return contract.LifecycleHealth{}, err
 	}
+	if e.safetyLatched {
+		e.mu.Unlock()
+		return contract.LifecycleHealth{}, e.newError(contract.ErrorCategoryNotSupported, "SAFETY_LATCH_ACTIVE", "abort/override safety latch requires re-registration", "containment_release", false, nil)
+	}
 	provider := e.options.Containment
 	scope := strings.TrimSpace(request.Scope)
 	manifest := *e.manifest
@@ -314,6 +318,7 @@ func (e *Endpoint) Fallback(ctx context.Context, request contract.FallbackReques
 		)
 	}
 	e.health = health
+	e.effectfulBlocked = true
 	e.operatorDegraded = true
 	e.fallbackDegraded = true
 	e.fallbackReason = reason
