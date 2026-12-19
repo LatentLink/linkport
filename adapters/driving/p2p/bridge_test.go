@@ -428,6 +428,347 @@ func TestPumpOutboundRejectsEvaluatorVisibilityAndSendFailure(t *testing.T) {
 	})
 }
 
+type failingCodec struct {
+	p2p.JSONCodec
+}
+
+func (failingCodec) EncodeCoordination(contract.CoordinationMessage) ([]byte, error) {
+	return nil, errors.New("codec encode failure")
+}
+
+type countingCodec struct {
+	p2p.JSONCodec
+	encodes int
+}
+
+func (c *countingCodec) EncodeCoordination(message contract.CoordinationMessage) ([]byte, error) {
+	c.encodes++
+	return c.JSONCodec.EncodeCoordination(message)
+}
+
+func TestSendOutboundRoutesAllowedLocalMessage(t *testing.T) {
+	t.Parallel()
+	coordination := &fakeCoordination{}
+	interaction := &fakeInteraction{}
+	transport := &fakeTransport{}
+	bridge := newTestBridge(t, coordination, interaction, transport)
+	outbound := coordinationMessage("adaptor-local", "peer://peer-b")
+	allowedCalls := 0
+	var gatePeer string
+	result, err := bridge.SendOutbound(t.Context(), outbound, func(message contract.CoordinationMessage, peerID string) bool {
+		allowedCalls++
+		gatePeer = peerID
+		message.Payload["task"] = "mutated by gate"
+		return message.MessageID == outbound.MessageID
+	})
+	if err != nil {
+		t.Fatalf("SendOutbound() error = %v", err)
+	}
+	if result.Outcome != p2p.OutboundSent || result.PeerID != "peer-b" {
+		t.Fatalf("SendOutbound() result = %+v, want sent/peer-b", result)
+	}
+	if allowedCalls != 1 || gatePeer != "peer-b" {
+		t.Fatalf("allow calls=%d peer=%q, want 1/peer-b", allowedCalls, gatePeer)
+	}
+	frames := transport.sentFrames()
+	if len(frames) != 1 || frames[0].peerID != "peer-b" {
+		t.Fatalf("sent frames = %+v", frames)
+	}
+	decoded, err := p2p.JSONCodec{}.DecodeCoordination(frames[0].payload)
+	if err != nil {
+		t.Fatalf("decode sent frame: %v", err)
+	}
+	if decoded.Payload["task"] != "demo" {
+		t.Fatalf("gate mutation leaked into sent payload: %+v", decoded.Payload)
+	}
+	if len(coordination.queued()) != 0 {
+		t.Fatalf("SendOutbound requeued local message: %+v", coordination.queued())
+	}
+}
+
+func TestSendOutboundEgressDeniedDropsWithoutSendOrRequeue(t *testing.T) {
+	t.Parallel()
+	coordination := &fakeCoordination{}
+	interaction := &fakeInteraction{}
+	transport := &fakeTransport{}
+	codec := &countingCodec{}
+	bridge, err := p2p.New(p2p.Config{
+		Coordination:   coordination,
+		Interaction:    interaction,
+		Transport:      transport,
+		Codec:          codec,
+		LocalAdaptorID: "adaptor-local",
+	})
+	if err != nil {
+		t.Fatalf("p2p.New() error = %v", err)
+	}
+	outbound := coordinationMessage("adaptor-local", "peer://peer-b")
+	allowedCalls := 0
+	result, err := bridge.SendOutbound(t.Context(), outbound, func(contract.CoordinationMessage, string) bool {
+		allowedCalls++
+		return false
+	})
+	if err != nil {
+		t.Fatalf("SendOutbound(denied) error = %v, want nil drop", err)
+	}
+	if result.Outcome != p2p.OutboundEgressDenied || result.PeerID != "peer-b" {
+		t.Fatalf("SendOutbound(denied) result = %+v, want egress_denied/peer-b", result)
+	}
+	if allowedCalls != 1 {
+		t.Fatalf("allow calls = %d, want 1", allowedCalls)
+	}
+	if codec.encodes != 0 {
+		t.Fatalf("codec invoked %d times for denied message", codec.encodes)
+	}
+	if frames := transport.sentFrames(); len(frames) != 0 {
+		t.Fatalf("egress-denied message was sent: %+v", frames)
+	}
+	if queued := coordination.queued(); len(queued) != 0 {
+		t.Fatalf("egress-denied message was requeued: %+v", queued)
+	}
+}
+
+func TestSendOutboundRequiresEgressGate(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		message contract.CoordinationMessage
+	}{
+		{name: "local valid", message: coordinationMessage("adaptor-local", "peer://peer-b")},
+		{name: "non-local", message: coordinationMessage("peer-a", "peer://adaptor-local")},
+		{name: "invalid local", message: func() contract.CoordinationMessage {
+			m := coordinationMessage("adaptor-local", "peer://peer-b")
+			m.MessageID = ""
+			return m
+		}()},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			coordination := &fakeCoordination{}
+			interaction := &fakeInteraction{}
+			transport := &fakeTransport{}
+			bridge := newTestBridge(t, coordination, interaction, transport)
+			result, err := bridge.SendOutbound(t.Context(), tt.message, nil)
+			structured, ok := errors.AsType[*contract.StructuredError](err)
+			if !ok || structured == nil || structured.Envelope.Code != "P2P_EGRESS_GATE_REQUIRED" {
+				t.Fatalf("error = %v, want P2P_EGRESS_GATE_REQUIRED", err)
+			}
+			if structured.Envelope.Category != contract.ErrorCategoryNotSupported {
+				t.Fatalf("category = %q, want %q", structured.Envelope.Category, contract.ErrorCategoryNotSupported)
+			}
+			if result != (p2p.OutboundResult{}) {
+				t.Fatalf("result = %+v, want zero result", result)
+			}
+			if frames := transport.sentFrames(); len(frames) != 0 {
+				t.Fatalf("message without egress gate was sent: %+v", frames)
+			}
+			if queued := coordination.queued(); len(queued) != 0 {
+				t.Fatalf("message without egress gate was requeued: %+v", queued)
+			}
+		})
+	}
+}
+
+func TestSendOutboundEnforcesBridgeRules(t *testing.T) {
+	t.Parallel()
+	t.Run("non-local message returns non-local without allow, send, or requeue", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge := newTestBridge(t, coordination, interaction, transport)
+		inbound := coordinationMessage("peer-a", "peer://adaptor-local")
+		called := false
+		result, err := bridge.SendOutbound(t.Context(), inbound, func(contract.CoordinationMessage, string) bool {
+			called = true
+			return true
+		})
+		if err != nil {
+			t.Fatalf("SendOutbound(non-local) error = %v", err)
+		}
+		if result.Outcome != p2p.OutboundNonLocal || result.PeerID != "" {
+			t.Fatalf("SendOutbound(non-local) result = %+v, want non_local", result)
+		}
+		if called {
+			t.Fatal("egress gate called for non-local message")
+		}
+		if frames := transport.sentFrames(); len(frames) != 0 {
+			t.Fatalf("non-local message was echoed: %+v", frames)
+		}
+		if queued := coordination.queued(); len(queued) != 0 {
+			t.Fatalf("SendOutbound requeued non-local message: %+v", queued)
+		}
+	})
+	t.Run("evaluator visibility refused", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge := newTestBridge(t, coordination, interaction, transport)
+		message := coordinationMessage("adaptor-local", "peer://peer-b")
+		message.Visibility = contract.VisibilityEvaluator
+		called := false
+		result, err := bridge.SendOutbound(t.Context(), message, func(contract.CoordinationMessage, string) bool {
+			called = true
+			return true
+		})
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "EVALUATOR_ONLY_FRAME" {
+			t.Fatalf("error = %v, want EVALUATOR_ONLY_FRAME", err)
+		}
+		if called || result != (p2p.OutboundResult{}) || len(transport.sentFrames()) != 0 || len(coordination.queued()) != 0 {
+			t.Fatalf("evaluator message reached gate/send/requeue: called=%v result=%+v sent=%+v queued=%+v", called, result, transport.sentFrames(), coordination.queued())
+		}
+	})
+	t.Run("malformed message refused before gate", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge := newTestBridge(t, coordination, interaction, transport)
+		message := coordinationMessage("adaptor-local", "peer://peer-b")
+		message.MessageID = ""
+		called := false
+		result, err := bridge.SendOutbound(t.Context(), message, func(contract.CoordinationMessage, string) bool {
+			called = true
+			return true
+		})
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "P2P_INVALID_COORDINATION_MESSAGE" {
+			t.Fatalf("error = %v, want P2P_INVALID_COORDINATION_MESSAGE", err)
+		}
+		if called || result != (p2p.OutboundResult{}) || len(transport.sentFrames()) != 0 || len(coordination.queued()) != 0 {
+			t.Fatalf("malformed message reached gate/send/requeue")
+		}
+	})
+	t.Run("broadcast peer scope refused before gate", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge := newTestBridge(t, coordination, interaction, transport)
+		message := coordinationMessage("adaptor-local", "broadcast")
+		called := false
+		result, err := bridge.SendOutbound(t.Context(), message, func(contract.CoordinationMessage, string) bool {
+			called = true
+			return true
+		})
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "INVALID_PEER_SCOPE" {
+			t.Fatalf("error = %v, want INVALID_PEER_SCOPE", err)
+		}
+		if called || result != (p2p.OutboundResult{}) || len(transport.sentFrames()) != 0 || len(coordination.queued()) != 0 {
+			t.Fatalf("broadcast message reached gate/send/requeue")
+		}
+	})
+	t.Run("transport send failure returns structured error without requeue", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{sendErr: errors.New("overlay unavailable")}
+		bridge := newTestBridge(t, coordination, interaction, transport)
+		message := coordinationMessage("adaptor-local", "peer://peer-b")
+		result, err := bridge.SendOutbound(t.Context(), message, func(contract.CoordinationMessage, string) bool { return true })
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "P2P_TRANSPORT_SEND_ERROR" {
+			t.Fatalf("error = %v, want P2P_TRANSPORT_SEND_ERROR", err)
+		}
+		if result != (p2p.OutboundResult{}) || len(coordination.queued()) != 0 {
+			t.Fatalf("SendOutbound failed result=%+v queued=%+v", result, coordination.queued())
+		}
+	})
+	t.Run("encode failure returns structured error", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge, err := p2p.New(p2p.Config{
+			Coordination:   coordination,
+			Interaction:    interaction,
+			Transport:      transport,
+			Codec:          failingCodec{},
+			LocalAdaptorID: "adaptor-local",
+		})
+		if err != nil {
+			t.Fatalf("p2p.New() error = %v", err)
+		}
+		message := coordinationMessage("adaptor-local", "peer://peer-b")
+		result, err := bridge.SendOutbound(t.Context(), message, func(contract.CoordinationMessage, string) bool { return true })
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "P2P_FRAME_ENCODE_ERROR" {
+			t.Fatalf("error = %v, want P2P_FRAME_ENCODE_ERROR", err)
+		}
+		if result != (p2p.OutboundResult{}) || len(transport.sentFrames()) != 0 || len(coordination.queued()) != 0 {
+			t.Fatalf("encode failure result=%+v sent=%+v queued=%+v", result, transport.sentFrames(), coordination.queued())
+		}
+	})
+	t.Run("custom resolver peer passed to gate and used for send", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		bridge, err := p2p.New(p2p.Config{
+			Coordination:   coordination,
+			Interaction:    interaction,
+			Transport:      transport,
+			Codec:          p2p.JSONCodec{},
+			LocalAdaptorID: "adaptor-local",
+			PeerResolver: func(contract.CoordinationMessage) (string, error) {
+				return "peer-custom", nil
+			},
+		})
+		if err != nil {
+			t.Fatalf("p2p.New() error = %v", err)
+		}
+		var gatePeer string
+		result, err := bridge.SendOutbound(t.Context(), coordinationMessage("adaptor-local", "anything"), func(_ contract.CoordinationMessage, peerID string) bool {
+			gatePeer = peerID
+			return true
+		})
+		if err != nil || result.Outcome != p2p.OutboundSent || result.PeerID != "peer-custom" || gatePeer != "peer-custom" {
+			t.Fatalf("SendOutbound(custom) = %+v, gatePeer=%q, %v", result, gatePeer, err)
+		}
+		frames := transport.sentFrames()
+		if len(frames) != 1 || frames[0].peerID != "peer-custom" {
+			t.Fatalf("sent frames = %+v", frames)
+		}
+	})
+	t.Run("custom resolver structured error passes through", func(t *testing.T) {
+		t.Parallel()
+		coordination := &fakeCoordination{}
+		interaction := &fakeInteraction{}
+		transport := &fakeTransport{}
+		sentinel := contract.NewStructuredError(contract.ErrorEnvelope{
+			ErrorID:         "resolver-err-1",
+			Code:            "RESOLVER_REFUSED",
+			Category:        contract.ErrorCategoryAuthorizationDenied,
+			Message:         "resolver refused",
+			Timestamp:       time.Now().UTC().Format(time.RFC3339),
+			SchemaVersion:   contract.DefaultSchemaVersion,
+			ContractVersion: contract.DefaultContractVersion,
+		}, nil)
+		bridge, err := p2p.New(p2p.Config{
+			Coordination:   coordination,
+			Interaction:    interaction,
+			Transport:      transport,
+			Codec:          p2p.JSONCodec{},
+			LocalAdaptorID: "adaptor-local",
+			PeerResolver: func(contract.CoordinationMessage) (string, error) {
+				return "", sentinel
+			},
+		})
+		if err != nil {
+			t.Fatalf("p2p.New() error = %v", err)
+		}
+		_, err = bridge.SendOutbound(t.Context(), coordinationMessage("adaptor-local", "anything"), func(contract.CoordinationMessage, string) bool { return true })
+		structured, ok := errors.AsType[*contract.StructuredError](err)
+		if !ok || structured == nil || structured.Envelope.Code != "RESOLVER_REFUSED" {
+			t.Fatalf("error = %v, want pass-through RESOLVER_REFUSED", err)
+		}
+	})
+}
+
 func TestEncodeErrorRoundTrip(t *testing.T) {
 	t.Parallel()
 	coordination := &fakeCoordination{}

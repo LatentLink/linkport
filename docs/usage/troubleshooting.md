@@ -48,7 +48,9 @@ Common failures when wiring or running Linkport, keyed by the structured error c
 |---|---|---|
 | `INVALID_PEER_SCOPE` | Outbound `to_scope` was not an explicit single peer (`peer://<id>`), was broadcast/group, or a custom resolver returned an invalid peer | Resolve exactly one peer ID per message; the bridge intentionally has no broadcast primitive |
 | `EVALUATOR_ONLY_FRAME` | Peer frame/message had evaluator-only visibility | Never send evaluator-only data over peer frames; keep ground truth on evaluator channels |
-| `P2P_COORDINATION_REQUEUE_ERROR` | A non-local-owned or failed outbound message could not be requeued for local consumption | Fix coordination port availability; avoid concurrent drainers against one queue |
+| `P2P_EGRESS_GATE_REQUIRED` | `SendOutbound` was called without an egress `allow` gate | Supply a fail-closed gate callback that checks host/scope/route policy; the message was not sent or queued |
+| `P2P_COORDINATION_REQUEUE_ERROR` | `PumpOutbound` could not requeue a non-local-owned or failed outbound message for local consumption | Fix coordination port availability; avoid concurrent drainers against one queue |
+| `P2P_TRANSPORT_SEND_ERROR` / `P2P_FRAME_ENCODE_ERROR` | Transport send failed or injected codec could not encode an outbound coordination message | Fix overlay/codec availability; with `SendOutbound` the caller decides requeue/drop (no send occurred) |
 | `P2P_FRAME_DECODE_ERROR` / `P2P_INVALID_COORDINATION_MESSAGE` | Injected codec could not decode or contract validation failed | Check the overlay frame kind/payload and codec mapping |
 | Port errors have their original capability | Already-structured port errors pass through unchanged; bridge-owned errors carry capability `p2p` | Match on the envelope `code` and capability shown in the error |
 

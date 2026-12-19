@@ -17,7 +17,7 @@ Lookup summary of Linkport's reference adapters, bindings, and domain profile pa
 
 - **`adapters/driving/inproc`** — strict in-process northbound facade that validates all public driving ports are present and delegates through them without transport/serialization assumptions.
 - **`adapters/driving/testdriver`** — maps the public driving ports to the conformance harness `Subject` port; conformance tests verify reference, open/deep, closed/shallow, and in-process paths.
-- **`adapters/driving/p2p`** — transport/codec-injected P2P bridge mapping inbound peer frames to the local coordination inbox and inter-agent mediation only; outbound forwarding drains local-adaptor-owned coordination messages to explicit single peers with no broadcast/wire-format/central-registry behavior; see [P2P integration](../../usage/p2p-integration.md).
+- **`adapters/driving/p2p`** — transport/codec-injected P2P bridge mapping inbound peer frames to the local coordination inbox and inter-agent mediation only; outbound forwarding drains local-adaptor-owned coordination messages (`PumpOutbound`) or sends one egress-gated message at a time (`SendOutbound` with allow callback/resolved peer and sent/egress_denied/non_local outcome) to explicit single peers with no broadcast/wire-format/central-registry behavior; see [P2P integration](../../usage/p2p-integration.md).
 
 ## Generic driven bindings
 

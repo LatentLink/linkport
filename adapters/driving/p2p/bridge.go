@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"maps"
 	"reflect"
 	"strings"
 	"sync/atomic"
@@ -208,17 +209,7 @@ func (b *Bridge) PumpOutbound(ctx context.Context) (int, error) {
 			}
 			continue
 		}
-		if message.Visibility == contract.VisibilityEvaluator {
-			errs = append(errs, b.newError(contract.ErrorCategoryNotSupported, "EVALUATOR_ONLY_FRAME", "evaluator-only coordination messages must not be sent to peers", nil))
-			errs = append(errs, b.requeue(ctx, message)...)
-			continue
-		}
-		if err := contract.ValidateCoordinationMessage(message); err != nil {
-			errs = append(errs, b.newError(contract.ErrorCategoryMalformedInput, "P2P_INVALID_COORDINATION_MESSAGE", err.Error(), err))
-			errs = append(errs, b.requeue(ctx, message)...)
-			continue
-		}
-		peerID, err := b.resolvePeer(message)
+		peerID, err := b.validateOutboundMessage(message)
 		if err != nil {
 			errs = append(errs, err)
 			errs = append(errs, b.requeue(ctx, message)...)
@@ -238,6 +229,82 @@ func (b *Bridge) PumpOutbound(ctx context.Context) (int, error) {
 		sent++
 	}
 	return sent, errors.Join(errs...)
+}
+
+// OutboundOutcome classifies the result of one SendOutbound call.
+type OutboundOutcome string
+
+const (
+	// OutboundSent means the message was encoded and sent to PeerID.
+	OutboundSent OutboundOutcome = "sent"
+	// OutboundEgressDenied means the allow gate returned false; the message was
+	// not sent and was not requeued.
+	OutboundEgressDenied OutboundOutcome = "egress_denied"
+	// OutboundNonLocal means the message is not owned by LocalAdaptorID; it was
+	// not sent and was not requeued, and the caller decides local delivery/drop.
+	OutboundNonLocal OutboundOutcome = "non_local"
+)
+
+// OutboundResult reports what SendOutbound did with one message. PeerID is
+// populated for OutboundSent and OutboundEgressDenied.
+type OutboundResult struct {
+	Outcome OutboundOutcome
+	PeerID  string
+}
+
+// SendOutbound validates and sends one outbound coordination message using the
+// same bridge rules as PumpOutbound without draining or mutating the local
+// queue. A nil allow gate is refused fail-closed before any validation or side
+// effect. Messages not owned by LocalAdaptorID return OutboundNonLocal without
+// sending or requeueing (never echoed); callers decide local delivery/drop and
+// avoid an internal drain/requeue loop. Evaluator-only, malformed,
+// unresolved-scope, encode, and transport failures return structured errors
+// without requeueing; the caller decides requeue or drop policy.
+//
+// allow is the composition-root egress gate. It receives the message and the
+// resolved PeerID once for each valid local-owned message after ownership,
+// visibility, validation, and single-peer resolution, and before
+// encoding/sending. The callback receives a message with a cloned top-level
+// payload map and must not mutate nested values. Returning false fails closed:
+// the outcome is OutboundEgressDenied, nothing is sent or requeued, and the
+// caller can audit the outcome. Nil errors accompanied by OutboundSent,
+// OutboundEgressDenied, or OutboundNonLocal are all successful classifications;
+// a non-nil error means no send occurred and the caller owns requeue/drop
+// policy. PumpOutbound keeps its reference queue-draining/requeue behavior.
+func (b *Bridge) SendOutbound(ctx context.Context, message contract.CoordinationMessage, allow func(contract.CoordinationMessage, string) bool) (OutboundResult, error) {
+	if allow == nil {
+		return OutboundResult{}, b.newError(contract.ErrorCategoryNotSupported, "P2P_EGRESS_GATE_REQUIRED", "outbound egress gate must not be nil", nil)
+	}
+	if message.FromAdaptor != b.localAdaptorID {
+		return OutboundResult{Outcome: OutboundNonLocal}, nil
+	}
+	peerID, err := b.validateOutboundMessage(message)
+	if err != nil {
+		return OutboundResult{}, err
+	}
+	gateMessage := message
+	gateMessage.Payload = maps.Clone(message.Payload)
+	if !allow(gateMessage, peerID) {
+		return OutboundResult{Outcome: OutboundEgressDenied, PeerID: peerID}, nil
+	}
+	payload, err := b.codec.EncodeCoordination(message)
+	if err != nil {
+		return OutboundResult{}, b.newError(contract.ErrorCategoryBackendError, "P2P_FRAME_ENCODE_ERROR", err.Error(), err)
+	}
+	if err := b.transport.Send(ctx, peerID, payload); err != nil {
+		return OutboundResult{}, b.mapPortError("P2P_TRANSPORT_SEND_ERROR", err)
+	}
+	return OutboundResult{Outcome: OutboundSent, PeerID: peerID}, nil
+}
+
+func (b *Bridge) validateOutboundMessage(message contract.CoordinationMessage) (string, error) {
+	if message.Visibility == contract.VisibilityEvaluator {
+		return "", b.newError(contract.ErrorCategoryNotSupported, "EVALUATOR_ONLY_FRAME", "evaluator-only coordination messages must not be sent to peers", nil)
+	}
+	if err := contract.ValidateCoordinationMessage(message); err != nil {
+		return "", b.newError(contract.ErrorCategoryMalformedInput, "P2P_INVALID_COORDINATION_MESSAGE", err.Error(), err)
+	}
+	return b.resolvePeer(message)
 }
 
 // EncodeError translates a bridge or port error into a codec-encoded wire

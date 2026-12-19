@@ -13,16 +13,4 @@
 
 ## P2
 
-### `linkport-p2p-egress-send`
-
-- **ID:** `linkport-p2p-egress-send`
-- **Tags:** linkport, p2p, adapter, order-0, o0-04, dependency-request
-- **Milestone:** Post-M8 follow-up (Order-0 O0-04 Design A)
-- **Details:** Dependency request from Convoy: expose an egress-aware per-message outbound send helper on the Linkport P2P bridge/adapter (preferred `SendOutbound(ctx, message, allow func(contract.CoordinationMessage) bool) error`, or equivalent) that enforces bridge outbound rules (local-owned only/never echo, evaluator refusal, message validation, exact single-peer resolution, encoding, structured errors) while letting the composition root supply the egress check and drop-with-audit behavior. No contract change required; optional/backward-compatible adapter API; keep `PumpOutbound` existing behavior for reference users.
-- **Files:** `adapters/driving/p2p/`, tests/docs/evidence
-- **Acceptance:** Convoy can enforce egress/drop-with-audit per message without duplicating bridge rules; existing bridge tests remain green; docs updated.
-- **Verification:** `task check`, `task cover`, `task vuln`, docs links; evidence recorded.
-- **Blocked by:** —
-- **Blocked:** —
-
 ## P3
