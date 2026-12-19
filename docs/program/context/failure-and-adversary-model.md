@@ -57,7 +57,7 @@ The adaptor contract does not itself detect every compromise or rogue agent, and
 
 ## Related requirements
 
-- `LP-REQ-008` — emit failure, compromise, uncertainty, and conflicting-information signals.
+- `LP-REQ-008` — emit failure, compromise, rogue (label-only), uncertainty, and conflicting-information signals.
 - `LP-REQ-009` — accept health, containment, and fallback commands.
 - `LP-REQ-010` — structured telemetry/event interface.
 - `LP-REQ-011` — distinguish agent-visible data from evaluator-only data.

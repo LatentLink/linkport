@@ -93,7 +93,7 @@ func TestRunDICEPositiveAndNegative(t *testing.T) {
 	assertMetric(t, result.Metrics, "control_messages", 2)
 	assertMetric(t, result.Metrics, "control_telemetry_events", 2)
 	assertMetric(t, result.Metrics, "sparse_peer_messages", 1)
-	assertMetric(t, result.Metrics, "failure_signals_emitted", 4)
+	assertMetric(t, result.Metrics, "failure_signals_emitted", 5)
 	assertMetric(t, result.Metrics, "containment_events", 1)
 	assertMetricAtLeast(t, result.Metrics, "session_correlated_events", 4)
 

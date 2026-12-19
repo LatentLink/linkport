@@ -615,6 +615,22 @@ func TestCoordinationControlFailureContainment(t *testing.T) {
 	}); err != nil {
 		t.Fatalf("EmitFailureSignal() error = %v", err)
 	}
+	if err := ep.EmitFailureSignal(ctx, contract.FailureSignal{
+		SignalID:   "sig-rogue-001",
+		SignalType: contract.SignalTypeRogue,
+		Message:    "label-only rogue signal",
+	}); err != nil {
+		t.Fatalf("EmitFailureSignal(rogue) error = %v", err)
+	}
+	// Compatibility mapping remains accepted.
+	if err := ep.EmitFailureSignal(ctx, contract.FailureSignal{
+		SignalID:   "sig-compat-001",
+		SignalType: contract.SignalTypeCompromise,
+		Message:    "compat rogue condition",
+		Details:    map[string]any{"condition": "rogue"},
+	}); err != nil {
+		t.Fatalf("EmitFailureSignal(compat rogue) error = %v", err)
+	}
 	requireCode(t, ep.EmitFailureSignal(ctx, contract.FailureSignal{
 		SignalID:   "sig-002",
 		SignalType: "unknown",
@@ -664,18 +680,33 @@ func TestCoordinationControlFailureContainment(t *testing.T) {
 		"coordination_message":        false,
 		"control_message":             false,
 		contract.SignalTypeCompromise: false,
+		contract.SignalTypeRogue:      false,
 		"containment":                 false,
 		"fallback":                    false,
 	}
+	var roguePayloadOK, compatDetailsOK bool
 	for _, event := range events {
 		if _, ok := wantTypes[event.EventType]; ok {
 			wantTypes[event.EventType] = true
+		}
+		if event.EventType == contract.SignalTypeRogue && event.Payload["signal_id"] == "sig-rogue-001" {
+			roguePayloadOK = event.Payload["signal_type"] == contract.SignalTypeRogue && event.Payload["message"] == "label-only rogue signal"
+		}
+		if event.EventType == contract.SignalTypeCompromise && event.Payload["signal_id"] == "sig-compat-001" {
+			details, ok := event.Payload["details"].(map[string]any)
+			compatDetailsOK = ok && details["condition"] == "rogue"
 		}
 	}
 	for eventType, found := range wantTypes {
 		if !found {
 			t.Fatalf("missing event type %q in %+v", eventType, events)
 		}
+	}
+	if !roguePayloadOK {
+		t.Fatalf("rogue telemetry payload missing signal_type/message: %+v", events)
+	}
+	if !compatDetailsOK {
+		t.Fatalf("compatibility compromise signal lost details.condition=rogue: %+v", events)
 	}
 	if len(deps.sink.events) != len(events) {
 		t.Fatalf("sink events=%d endpoint events=%d", len(deps.sink.events), len(events))

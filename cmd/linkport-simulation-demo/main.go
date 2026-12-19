@@ -20,7 +20,7 @@ import (
 const (
 	demoClockTime        = "2026-12-17T12:00:00Z"
 	evaluatorSentinel    = "EVALUATOR-ONLY-SIMULATION-DEMO-SENTINEL"
-	rogueMappingDecision = "compromise+details"
+	rogueMappingDecision = "label-only"
 )
 
 var demoTime = time.Date(2026, 12, 17, 12, 0, 0, 0, time.UTC)
@@ -209,11 +209,13 @@ func run(ctx context.Context, out io.Writer) error {
 		{
 			SignalID:   "sim-demo-compromise-1",
 			SignalType: contract.SignalTypeCompromise,
-			Message:    "simulated rogue/compromise condition",
-			Details: map[string]any{
-				"condition": "rogue",
-				"mapping":   "DICE rogue condition represented as compromise plus details in M7",
-			},
+			Message:    "simulated compromised output",
+			Provenance: contract.Provenance{Source: "simulation-demo"},
+		},
+		{
+			SignalID:   "sim-demo-rogue-1",
+			SignalType: contract.SignalTypeRogue,
+			Message:    "simulated rogue behavior (label-only)",
 			Provenance: contract.Provenance{Source: "simulation-demo"},
 		},
 		{

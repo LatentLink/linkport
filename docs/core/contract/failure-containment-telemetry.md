@@ -16,7 +16,7 @@ The adaptor emits:
 
 - failure signals;
 - compromise signals;
-- rogue signals (Order-0 O0-03 decided label-only v1 type; **implementation pending `linkport-rogue-label`** — current contract/endpoint reject unknown `signal_type`, so `compromise` + `details.condition=rogue` remains the compatible path until the enum/validator update; no distinct routing/containment/policy semantics);
+- rogue signals (`contract.SignalTypeRogue = "rogue"` label-only v1 type per Order-0 O0-03; no distinct routing/containment/policy semantics; `compromise` + `details.condition=rogue` remains an accepted compatibility convention that consumers inspect explicitly; there is no automatic translation);
 - uncertainty signals;
 - conflicting-information signals associated with its agent.
 
@@ -39,7 +39,7 @@ The structured telemetry/event interface emits events for:
 - configuration/version provenance;
 - evaluation and audit needs.
 
-The event envelope leaves `event_type` open, but Linkport conformance profiles use the following conventional event-type vocabulary: `interaction`, `memory`, `control_message`, `fallback`, `containment`, `failure`, `compromise`, `uncertainty`, `conflict`, `link_state`, `trust_evidence`, and `audit_*` (for example `audit_command`, `audit_mode_transition`, `audit_override`, `audit_containment`, `audit_fallback`). Signal and operational events carry payload identifiers (`signal_id`, `signal_type`, `link_state`, `credential_status`) used to correlate telemetry with the triggering action.
+The event envelope leaves `event_type` open, but Linkport conformance profiles use the following conventional event-type vocabulary: `interaction`, `memory`, `control_message`, `fallback`, `containment`, `failure`, `compromise`, `rogue`, `uncertainty`, `conflict`, `link_state`, `trust_evidence`, and `audit_*` (for example `audit_command`, `audit_mode_transition`, `audit_override`, `audit_containment`, `audit_fallback`). Signal and operational events carry payload identifiers (`signal_id`, `signal_type`, `link_state`, `credential_status`) used to correlate telemetry with the triggering action.
 
 ## Ground-truth separation
 
@@ -71,7 +71,7 @@ The adaptor contract does not itself detect every compromise or rogue agent, nor
 
 ## Requirements
 
-- `LP-REQ-008` — emit failure, compromise, uncertainty, and conflicting-information signals.
+- `LP-REQ-008` — emit failure, compromise, rogue (label-only), uncertainty, and conflicting-information signals.
 - `LP-REQ-009` — accept health, containment, and fallback commands and report resulting state.
 - `LP-REQ-010` — structured telemetry/event interface.
 - `LP-REQ-011` — distinguish agent-visible data from evaluator-only data.

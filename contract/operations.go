@@ -4,6 +4,7 @@ package contract
 const (
 	SignalTypeFailure     = "failure"
 	SignalTypeCompromise  = "compromise"
+	SignalTypeRogue       = "rogue" // label-only v1 type; no distinct routing/containment/policy semantics
 	SignalTypeUncertainty = "uncertainty"
 	SignalTypeConflict    = "conflict"
 )
@@ -57,8 +58,8 @@ type ControlMessage struct {
 	Provenance Provenance     `json:"provenance,omitzero"`
 }
 
-// FailureSignal reports failure, compromise, uncertainty, or conflicting
-// information associated with an agent (LP-REQ-008).
+// FailureSignal reports failure, compromise, rogue (label-only), uncertainty,
+// or conflicting information associated with an agent (LP-REQ-008).
 type FailureSignal struct {
 	SignalID   string         `json:"signal_id"`
 	SignalType string         `json:"signal_type"`

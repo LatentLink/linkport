@@ -26,3 +26,4 @@ The guarantee contract schema remains open. The current Go plug carries generic 
 - Unsupported capabilities fail explicitly with structured errors.
 - Deprecations are declared before removal.
 - Conformance harness results record contract/schema versions used.
+- Shared LP-REQ-035 DICE suite compatibility: `conformance/dice` validates failure, compromise, rogue (label-only per O0-03), uncertainty, and conflict signals. `rogue` is an additive v1 signal-type value, but out-of-tree `harnessports.Subject` implementations pinned to an earlier contract that rejected unknown `signal_type` values must accept `rogue` before running the current suite; pinned older subjects remain tied to their pinned Linkport version/suite. There is no automatic translation of `compromise` + `details.condition=rogue`; it remains an accepted payload convention that consumers inspect explicitly.

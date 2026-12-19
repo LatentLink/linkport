@@ -14,12 +14,13 @@ import (
 var failureSignalTypes = map[string]struct{}{
 	contract.SignalTypeFailure:     {},
 	contract.SignalTypeCompromise:  {},
+	contract.SignalTypeRogue:       {},
 	contract.SignalTypeUncertainty: {},
 	contract.SignalTypeConflict:    {},
 }
 
 // EmitFailureSignal validates and emits one structured failure/compromise/
-// uncertainty/conflict telemetry event (LP-REQ-008, LP-REQ-010).
+// rogue(label-only)/uncertainty/conflict telemetry event (LP-REQ-008, LP-REQ-010).
 func (e *Endpoint) EmitFailureSignal(ctx context.Context, signal contract.FailureSignal) error {
 	switch {
 	case strings.TrimSpace(signal.SignalID) == "":

@@ -23,7 +23,7 @@
 | control_messages | 2 | messages | Expectation/intervention control messages sent with verified control-action telemetry. |
 | control_telemetry_events | 2 | events | Control-action telemetry events referencing the corresponding control message. |
 | sparse_peer_messages | 1 | messages | Single-peer coordination messages kept local without global broadcast. |
-| failure_signals_emitted | 4 | signals | Failure, compromise, uncertainty, and conflict signals accepted and verified in telemetry. |
+| failure_signals_emitted | 5 | signals | Failure, compromise, rogue (label-only), uncertainty, and conflict signals accepted and verified in telemetry. |
 | containment_events | 1 | events | Containment hook activations resulting in degraded health and audit evidence. |
 
 | Requirement | Profile | Check | Result | Detail |

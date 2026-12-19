@@ -21,11 +21,11 @@ go run ./cmd/linkport-simulation-demo
 - Local-control expectation and intervention messages.
 - Environment-defined sensor, actuator, and tool simulation I/O with merged sensor observations.
 - One local coordination message with no network, broadcast, or shared global truth.
-- Failure, compromise, uncertainty, and conflict signals, containment/fallback, and telemetry/audit replay.
+- Failure, compromise, rogue (label-only), uncertainty, and conflict signals, containment/fallback, and telemetry/audit replay.
 - Evaluator ground-truth separation via an evaluator-only sentinel that is not returned through agent-visible interaction.
 - Containment/fallback leaving the endpoint degraded.
 
-Rogue/compromise conditions are currently represented as a `compromise` signal with identifying `details` (for example `condition=rogue`). Order-0 O0-03 decided v1 adds a label-only `rogue` signal type (implementation pending `linkport-rogue-label`); until then `compromise` + details remains the compatible path and no distinct rogue semantics are claimed.
+The demo emits dedicated `compromise` and label-only `rogue` signals (`contract.SignalTypeRogue`); it no longer emits the compatibility `compromise`+`details.condition=rogue` form. That form remains accepted at the endpoint level (covered by endpoint tests) as a payload convention with no automatic translation. Rogue is label-only with no distinct routing/containment/policy semantics; dedicated rogue semantics remain deferred.
 
 ## Scope
 

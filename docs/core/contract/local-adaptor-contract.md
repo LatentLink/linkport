@@ -23,7 +23,7 @@ Linkport uses “adaptor” where the source material uses “adapter”; the te
 | **Tools and simulation I/O** | Abstract sensors, actuators, environment-defined tools and actions | [Tools and simulation I/O](tools-and-simulation-io.md) |
 | **Coordination plug** | Task, capability, shared-plan/context, and evidence messages for one agent | [Coordination plug](coordination-plug.md) |
 | **Local-control plug** | Expectations/invariance properties, control targets, guarantee contract, interventions, fallback | [Local-control plug](local-control-plug.md) |
-| **Failure, containment, telemetry** | Failure/compromise/uncertainty/conflict signals, containment/fallback commands, structured events | [Failure, containment, telemetry](failure-containment-telemetry.md) |
+| **Failure, containment, telemetry** | Failure/compromise/rogue (label-only)/uncertainty/conflict signals, containment/fallback commands, structured events | [Failure, containment, telemetry](failure-containment-telemetry.md) |
 | **Service ports and descriptor** | Service Capability Descriptor, service classes, domain profile, interface modes | [Service descriptor](service-descriptor.md), [Service taxonomy](../architecture/service-taxonomy.md) |
 | **Authority and safety** | Authorization/constraint/safety gate, override/abort hooks, external policy hooks | [Authority and safety gate](authority-safety.md) |
 | **Resource, time, link** | Budgets, deadlines/freshness/timebase, link/degraded state | [Resource, time, and link](resource-time-link.md) |

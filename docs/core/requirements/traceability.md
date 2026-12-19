@@ -17,7 +17,7 @@ Requirement-to-source mapping for Linkport. Upstream source material: <https://g
 | `LP-REQ-005` | §10 slide 12; Q95; §03 slide 5; stack `03` | [Memory, context, session, role](../contract/memory-context-session.md) |
 | `LP-REQ-006` | §07 slide 9; §08 slide 10; Q31, Q98 | [Coordination plug](../contract/coordination-plug.md) |
 | `LP-REQ-007` | §12 slide 14; transcript `31:06–31:46`; §10 slide 12 | [Local-control plug](../contract/local-control-plug.md) |
-| `LP-REQ-008` | §03 slide 5; §06 slide 8; §08 slide 10; Q4, Q11, Q13, Q53; stack `06` | [Failure, containment, telemetry](../contract/failure-containment-telemetry.md) |
+| `LP-REQ-008` | §03 slide 5; §06 slide 8; §08 slide 10; Q4, Q11, Q13, Q53; stack `06` | [Failure, containment, telemetry](../contract/failure-containment-telemetry.md); Order-0 O0-03 label-only `rogue` signal implemented as `contract.SignalTypeRogue` with no distinct routing/containment/policy semantics; `compromise` + `details.condition=rogue` remains an accepted payload convention (not automatic translation) |
 | `LP-REQ-009` | §03 slide 5; Q13; §06 slide 8; stack `06` | [Failure, containment, telemetry](../contract/failure-containment-telemetry.md) |
 | `LP-REQ-010` | §10 slide 12; §13/§14; stack `07`/`09` | [Failure, containment, telemetry](../contract/failure-containment-telemetry.md) |
 | `LP-REQ-011` | stack `07`/`09` (engineering synthesis; ground-truth isolation open question; ownership unconfirmed) | [Failure, containment, telemetry](../contract/failure-containment-telemetry.md), [Verification and validation](../../conformance/verification-and-validation.md) |

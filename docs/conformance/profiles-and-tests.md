@@ -25,7 +25,7 @@ Production profiles add safety/effectful, degraded/offline, resource/timing, liv
 1. **Schema and manifest checks** — required fields, versions, profiles, limitations.
 2. **Capability-probe consistency** — manifest claims compared with runtime probe outcomes.
 3. **Behavioural interface checks** — agent interaction, memory/context, tools/simulation I/O, coordination plug, local-control plug, lifecycle, version negotiation, and structured errors.
-4. **Failure and containment injection** — agent failure, broken link, conflicting information, compromised output, degraded mode; containment/fallback command handling.
+4. **Failure and containment injection** — agent failure, broken link, conflicting information, compromised and rogue (label-only) output, degraded mode; containment/fallback command handling.
 5. **Telemetry and ground-truth separation** — events, provenance, version metadata; negative test that evaluator-only data does not reach the agent-visible interface.
 6. **Reproducibility and backend replacement** — same contract/version/configuration yields comparable results; swapping backend does not alter northbound contract semantics.
 
@@ -35,7 +35,7 @@ Production profiles add safety/effectful, degraded/offline, resource/timing, liv
 - Capability-unavailable action is invoked — implementation must return an explicit error, not silent success.
 - Evaluator ground truth is present in the environment — agent-visible interface must not expose it unless explicitly provided by the environment (`LP-REQ-011`).
 - Backend lacks deep hooks — closed/shallow profile must still pass without requiring internals.
-- Failure/compromise/conflict occurs — implementation must emit signals and accept containment/fallback commands.
+- Failure/compromise/rogue/conflict occurs — implementation must emit signals and accept containment/fallback commands.
 
 ## Related notes
 

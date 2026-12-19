@@ -91,7 +91,7 @@ func (m *runMetrics) list() []harnessports.Metric {
 			Name:        "failure_signals_emitted",
 			Value:       float64(m.failureSignalsEmitted),
 			Unit:        "signals",
-			Description: "Failure, compromise, uncertainty, and conflict signals accepted and verified in telemetry.",
+			Description: "Failure, compromise, rogue (label-only), uncertainty, and conflict signals accepted and verified in telemetry.",
 		},
 		{
 			Name:        "containment_events",
@@ -581,6 +581,7 @@ func failureSignalsAndContainment(ctx context.Context, env harnessports.ProfileE
 	signalTypes := []string{
 		contract.SignalTypeFailure,
 		contract.SignalTypeCompromise,
+		contract.SignalTypeRogue,
 		contract.SignalTypeUncertainty,
 		contract.SignalTypeConflict,
 	}
