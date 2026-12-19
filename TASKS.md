@@ -25,3 +25,39 @@
 ## P2
 
 ## P3
+
+### `linkport-control-auth-failure-signal-typing`
+
+- **ID:** `linkport-control-auth-failure-signal-typing`
+- **Tags:** linkport, audit-followup, contract, security, signals
+- **Milestone:** Post-audit follow-up (non-PASO)
+- **Details:** Add actor/provenance authentication boundary for `Abort`/`Override` (no hard-coded `"operator"` actor/Provenance; backward-compatible structured request or explicit authorization seam with fail-closed tests) and extend `FailureSignal` typing with optional subject/scope/severity/confidence fields while preserving compatibility and label-only rogue semantics; validate no silent policy/containment inference.
+- **Files:** contract/, endpoint/, docs/
+- **Acceptance:** Abort/Override audit actor/provenance explicit and fail-closed; typed failure signal fields optional/validated with compatibility tests; docs/evidence recorded; no PASO transport change.
+- **Verification:** task check, task test:race, task cover; evidence recorded.
+- **Blocked by:** —
+
+
+### `linkport-quarantine-contract-path`
+
+- **ID:** `linkport-quarantine-contract-path`
+- **Tags:** linkport, audit-followup, contract, containment, non-paso
+- **Milestone:** Post-audit follow-up (non-PASO)
+- **Details:** Design and add an explicit contract-level quarantine path (for example optional quarantine intent/flag distinct from reversible containment, or typed control operation) so Quay context/memory/KV quarantine is reachable through the Linkport contract without blurring reversible containment; preserve release/recovery safety latches and evaluator visibility; add negative/audit tests and docs/ADRs as needed.
+- **Files:** contract/, endpoint/, adapters/, docs/
+- **Acceptance:** Quarantine reachable through public contract path or documented explicit refusal; no silent no-op; containment release does not clear quarantine; tests/evidence recorded.
+- **Verification:** task check, task test:race, task cover; evidence recorded.
+- **Blocked by:** —
+
+
+### `linkport-p1-perf-fuzz-hardening`
+
+- **ID:** `linkport-p1-perf-fuzz-hardening`
+- **Tags:** linkport, audit-followup, performance, fuzz, modern-go
+- **Milestone:** Post-audit P1 hardening (non-PASO)
+- **Details:** Close audit P1 gaps: add benchmarks/fuzz targets for endpoint queue/bridge/p2p codec/contract validation, modernize remaining `errors.As`/sort patterns where safe, and add explicit perf smoke evidence; no DICE thresholds or behavior drift.
+- **Files:** endpoint/, adapters/, contract/, Taskfile.yml, docs/
+- **Acceptance:** Benchmarks/fuzz/modern-Go items implemented or explicitly documented; no races; evidence recorded.
+- **Verification:** task check, task test:race, task cover; evidence recorded.
+- **Blocked by:** —
+
